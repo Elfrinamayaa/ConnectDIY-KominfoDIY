@@ -1,0 +1,213 @@
+{% from '_ikon.html' import ikon %}
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Dashboard{% endblock %} | ConnectDIY</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+
+<body>
+
+<!-- BILAH ATAS (hanya tampil di HP/tablet) -->
+<div class="mobile-bar">
+
+    <button type="button" class="menu-btn" data-menu-toggle
+            aria-label="Buka menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+    </button>
+
+    <div class="mobile-brand">
+        <div class="brand-logo">
+            <img src="{{ url_for('static', filename='images/logo.png') }}"
+                 alt="Logo DIY">
+        </div>
+        <strong>ConnectDIY</strong>
+    </div>
+
+    <div class="admin-avatar">
+        {{ session['admin_username'][0]|upper }}
+    </div>
+
+</div>
+
+<div class="backdrop" data-menu-toggle></div>
+
+
+<div class="dashboard-layout">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                <img src="{{ url_for('static', filename='images/logo.png') }}"
+                     alt="Logo DIY">
+            </div>
+
+            <div class="brand-text">
+                <h2>ConnectDIY</h2>
+                <p>Admin Panel</p>
+            </div>
+
+        </div>
+
+        <div class="menu-label">MENU UTAMA</div>
+
+        <nav class="menu">
+
+            <a href="{{ url_for('admin_dashboard') }}"
+               class="{{ 'active' if request.endpoint == 'admin_dashboard' else '' }}">
+                <span>{{ ikon('dashboard') }}</span> Dashboard
+            </a>
+
+            <a href="{{ url_for('admin_dashboard') }}#tautan">
+                <span>{{ ikon('tautan') }}</span> Kelola Tautan
+                <em class="badge">{{ jumlah_tautan }}</em>
+            </a>
+
+            <a href="{{ url_for('add_link') }}"
+               class="{{ 'active' if request.endpoint == 'add_link' else '' }}">
+                <span>{{ ikon('tambah') }}</span> Tambah Tautan
+            </a>
+
+            <a href="{{ url_for('admin_statistik') }}"
+               class="{{ 'active' if request.endpoint == 'admin_statistik' else '' }}">
+                <span>{{ ikon('statistik') }}</span> Statistik Klik
+            </a>
+
+        </nav>
+
+        <div class="menu-label">PENGATURAN</div>
+
+        <nav class="menu">
+
+            <a href="{{ url_for('admin_tampilan') }}"
+               class="{{ 'active' if request.endpoint == 'admin_tampilan' else '' }}">
+                <span>{{ ikon('palet') }}</span> Tampilan Halaman
+            </a>
+
+            <a href="{{ url_for('admin_banner') }}"
+               class="{{ 'active' if request.endpoint == 'admin_banner' else '' }}">
+                <span>{{ ikon('banner') }}</span> Banner Info
+            </a>
+
+            <a href="{{ url_for('index') }}" target="_blank">
+                <span>{{ ikon('buka') }}</span> Lihat Halaman Publik
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="{{ url_for('admin_logout') }}" class="logout">
+                <span>{{ ikon('keluar') }}</span> Logout
+            </a>
+
+            <p>© ConnectDIY 2026</p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="page-heading">
+
+                <span class="breadcrumb">
+                    ConnectDIY / {% block crumb %}Dashboard{% endblock %}
+                </span>
+
+                <h1>{% block heading %}Dashboard Overview{% endblock %}</h1>
+
+                {% block subheading %}{% endblock %}
+
+            </div>
+
+            <div class="topbar-tools">
+
+                {% block topsearch %}{% endblock %}
+
+                <div class="admin-chip">
+
+                    <div class="admin-avatar">
+                        {{ session['admin_username'][0]|upper }}
+                    </div>
+
+                    <div class="admin-detail">
+                        <strong>{{ session['admin_username'] }}</strong>
+                        <span>Administrator</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+
+        {% block content %}{% endblock %}
+
+
+        <footer class="footer">
+            © 2026 ConnectDIY — Dinas Komunikasi dan Informatika DIY
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+    // Notifikasi hilang otomatis setelah 4 detik
+    document.querySelectorAll('.alert').forEach(function (a) {
+        setTimeout(function () {
+            a.style.opacity = '0';
+            setTimeout(function () { a.remove(); }, 500);
+        }, 4000);
+    });
+
+    // Menu geser di HP: buka/tutup
+    document.querySelectorAll('[data-menu-toggle]').forEach(function (el) {
+        el.addEventListener('click', function () {
+            document.body.classList.toggle('menu-open');
+        });
+    });
+
+    // Tutup menu setelah salah satu menu dipilih atau tombol Esc ditekan
+    document.querySelectorAll('.sidebar a').forEach(function (a) {
+        a.addEventListener('click', function () {
+            document.body.classList.remove('menu-open');
+        });
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            document.body.classList.remove('menu-open');
+        }
+    });
+</script>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

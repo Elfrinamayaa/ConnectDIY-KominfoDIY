@@ -1,0 +1,51 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}Tampilan Halaman{% endblock %}
+{% block crumb %}Pengaturan / Tampilan Halaman{% endblock %}
+{% block heading %}Tampilan Halaman{% endblock %}
+
+{% block subheading %}
+    <p>Judul dan subjudul di bagian atas halaman publik</p>
+{% endblock %}
+
+
+{% block content %}
+
+<section class="panel form-panel">
+
+    <div class="panel-header">
+        <div>
+            <h3>Judul Halaman Publik</h3>
+            <p>Perubahan langsung tampil di halaman publik.</p>
+        </div>
+    </div>
+
+    <form method="POST">
+
+        <div class="form-group-admin">
+            <label for="site_title">Judul <span>*</span></label>
+            <input type="text" id="site_title" name="site_title"
+                   value="{{ s['site_title'] }}" maxlength="40" required>
+        </div>
+
+        <div class="form-group-admin">
+            <label for="site_subtitle">Subjudul <span>*</span></label>
+            <input type="text" id="site_subtitle" name="site_subtitle"
+                   value="{{ s['site_subtitle'] }}" maxlength="70" required>
+        </div>
+
+        <div class="form-actions">
+
+            <a href="{{ url_for('admin_dashboard') }}" class="btn-back">
+                ← Kembali
+            </a>
+
+            <button type="submit" class="btn-save">✓ Simpan</button>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

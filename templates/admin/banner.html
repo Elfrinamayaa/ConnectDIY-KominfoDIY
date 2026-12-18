@@ -1,0 +1,52 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}Banner Info{% endblock %}
+{% block crumb %}Pengaturan / Banner Info{% endblock %}
+{% block heading %}Banner Info{% endblock %}
+
+{% block subheading %}
+    <p>Pengumuman singkat di bagian atas halaman publik</p>
+{% endblock %}
+
+
+{% block content %}
+
+<section class="panel form-panel">
+
+    <div class="panel-header">
+        <div>
+            <h3>Pengaturan Banner Info</h3>
+            <p>Contoh: jam layanan, pengumuman, atau libur.</p>
+        </div>
+    </div>
+
+    <form method="POST">
+
+        <div class="form-group-admin">
+            <label for="info_banner">Teks Banner</label>
+            <textarea id="info_banner" name="info_banner" rows="3"
+                      maxlength="160">{{ s['info_banner'] }}</textarea>
+            <small>Maksimal 160 karakter.</small>
+        </div>
+
+        <label class="check-row">
+            <input type="checkbox" name="info_active"
+                   {% if s['info_active'] == '1' %}checked{% endif %}>
+            Tampilkan banner di halaman publik
+        </label>
+
+        <div class="form-actions">
+
+            <a href="{{ url_for('admin_dashboard') }}" class="btn-back">
+                ← Kembali
+            </a>
+
+            <button type="submit" class="btn-save">✓ Simpan</button>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

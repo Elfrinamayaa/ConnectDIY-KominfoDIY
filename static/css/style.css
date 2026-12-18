@@ -1,0 +1,294 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --maroon: #511321;
+    --maroon-dark: #2a0710;
+    --gold: #d6b45f;
+    --gold-light: #f1d995;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    background: #1d0409;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    color: #fff;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* KARTU UTAMA (seperti layar HP) */
+
+.container {
+    position: relative;
+    overflow: hidden;
+
+    max-width: 440px;
+    margin: 24px auto;
+
+    padding: 36px 22px 26px;
+
+    background: linear-gradient(170deg, #5a1224, #2f0813);
+
+    border: 1px solid rgba(214, 180, 95, 0.35);
+    border-radius: 30px;
+
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.17;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23d6b45f' stroke-width='1.3'%3E%3Ccircle cx='20' cy='20' r='20'/%3E%3Ccircle cx='60' cy='20' r='20'/%3E%3Ccircle cx='20' cy='60' r='20'/%3E%3Ccircle cx='60' cy='60' r='20'/%3E%3Ccircle cx='40' cy='40' r='20'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.container > * {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* IDENTITAS */
+
+.hero {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.hero-logo {
+    width: 96px;
+    height: 96px;
+
+    margin: 0 auto 14px;
+
+    background: #fff;
+    border: 4px solid var(--gold);
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+.hero-logo img {
+    width: 82%;
+    height: 82%;
+    object-fit: contain;
+}
+
+.hero h1 {
+    color: var(--gold-light);
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    line-height: 1.25;
+}
+
+.hero-sub {
+    display: inline-block;
+
+    margin-top: 12px;
+    padding: 6px 18px;
+
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+
+/* INFO */
+
+.info-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(214, 180, 95, 0.55);
+    border-radius: 14px;
+
+    padding: 12px 15px;
+    margin-bottom: 24px;
+}
+
+.info-banner span {
+    font-size: 17px;
+}
+
+.info-banner p {
+    font-size: 12px;
+    line-height: 1.55;
+    color: #f3e4e1;
+}
+
+.info-banner b {
+    color: #fff;
+}
+
+
+/* GRUP TAUTAN */
+
+.group {
+    margin-bottom: 22px;
+}
+
+.group-title {
+    text-align: center;
+
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+
+    margin-bottom: 14px;
+}
+
+.pill {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 10px 18px 10px 12px;
+    margin-bottom: 11px;
+
+    border: 1px solid var(--gold);
+    border-radius: 34px;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    transition: 0.25s;
+}
+
+.pill:hover {
+    background: rgba(214, 180, 95, 0.18);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+}
+
+.pill-icon {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+
+    background: var(--gold);
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 16px;
+}
+
+.pill-text {
+    flex: 1;
+
+    font-size: 14px;
+    font-weight: 700;
+    color: #fbf0d4;
+}
+
+.pill-arrow {
+    color: var(--gold-light);
+    font-size: 17px;
+}
+
+
+/* HUBUNGI & LOKASI */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+
+    margin-bottom: 22px;
+}
+
+.contact-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    border: 1px solid rgba(214, 180, 95, 0.55);
+    border-radius: 16px;
+
+    padding: 13px 10px;
+
+    transition: 0.25s;
+}
+
+.contact-card:hover {
+    background: rgba(214, 180, 95, 0.16);
+    transform: translateY(-3px);
+}
+
+.contact-card strong {
+    color: #fbf0d4;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.contact-card small {
+    color: #d9c3c3;
+    font-size: 11px;
+}
+
+
+/* LAIN-LAIN */
+
+.empty {
+    text-align: center;
+    color: #d8c6c3;
+    font-size: 13px;
+    padding: 30px 0;
+}
+
+.site-footer {
+    text-align: center;
+    color: #c9b0b3;
+    font-size: 11px;
+    padding-top: 4px;
+}
+
+
+/* DI HP: PENUH LAYAR */
+
+@media (max-width: 480px) {
+
+    .container {
+        max-width: none;
+        margin: 0;
+        min-height: 100vh;
+
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+}

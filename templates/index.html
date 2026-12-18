@@ -1,0 +1,97 @@
+{% from '_ikon.html' import ikon %}
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ s['site_title'] }} | ConnectDIY</title>
+
+    <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<main class="container">
+
+    <!-- IDENTITAS -->
+    <header class="hero">
+
+        <div class="hero-logo">
+            <img src="{{ url_for('static', filename='images/logo.png') }}"
+                 alt="Lambang Daerah Istimewa Yogyakarta">
+        </div>
+
+        <h1>{{ s['site_title'] }}</h1>
+
+        <span class="hero-sub">{{ s['site_subtitle'] }}</span>
+
+    </header>
+
+
+    <!-- INFO -->
+    {% if s['info_active'] == '1' and s['info_banner'] %}
+    <div class="info-banner">
+        <span class="info-ic">{{ ikon('banner') }}</span>
+        <p><b>Info:</b> {{ s['info_banner'] }}</p>
+    </div>
+    {% endif %}
+
+
+    <!-- LAYANAN -->
+    {% if layanan %}
+    <section class="group">
+
+        <h2 class="group-title">LAYANAN</h2>
+
+        {% for l in layanan %}
+        <a class="pill"
+           href="{{ url_for('go_link', link_id=l['id']) }}"
+           target="_blank" rel="noopener">
+            <span class="pill-icon">{{ ikon(l['icon']) }}</span>
+            <span class="pill-text">{{ l['title'] }}</span>
+            <span class="pill-arrow">→</span>
+        </a>
+        {% endfor %}
+
+    </section>
+    {% endif %}
+
+
+    <!-- IKUTI KAMI -->
+    {% if ikuti %}
+    <section class="group">
+
+        <h2 class="group-title">IKUTI KAMI</h2>
+
+        {% for l in ikuti %}
+        <a class="pill"
+           href="{{ url_for('go_link', link_id=l['id']) }}"
+           target="_blank" rel="noopener">
+            <span class="pill-icon">{{ ikon(l['icon']) }}</span>
+            <span class="pill-text">{{ l['title'] }}</span>
+            <span class="pill-arrow">→</span>
+        </a>
+        {% endfor %}
+
+    </section>
+    {% endif %}
+
+
+    {% if not layanan and not ikuti %}
+        <p class="empty">Belum ada tautan yang ditampilkan.</p>
+    {% endif %}
+
+
+    <footer class="site-footer">
+        © 2026 Diskominfo DIY
+    </footer>
+
+</main>
+
+</body>
+</html>

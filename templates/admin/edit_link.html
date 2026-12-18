@@ -1,0 +1,101 @@
+{% extends 'admin/base.html' %}
+{% from '_ikon.html' import ikon %}
+
+{% block title %}Edit Tautan{% endblock %}
+{% block crumb %}Kelola Tautan / Edit{% endblock %}
+{% block heading %}Edit Tautan{% endblock %}
+
+{% block subheading %}
+    <p>Ubah informasi tautan "{{ link['title'] }}"</p>
+{% endblock %}
+
+
+{% block content %}
+
+<section class="panel form-panel">
+
+    <div class="panel-header">
+        <div>
+            <h3>Form Edit Tautan</h3>
+            <p>Perbarui informasi tautan di bawah ini.</p>
+        </div>
+    </div>
+
+    <form method="POST">
+
+        <div class="form-group-admin">
+            <label for="title">Nama Tautan <span>*</span></label>
+            <input type="text" id="title" name="title"
+                   value="{{ link['title'] }}" required>
+        </div>
+
+        <div class="form-group-admin">
+            <label for="url">Alamat URL <span>*</span></label>
+            <input type="url" id="url" name="url"
+                   value="{{ link['url'] }}" required>
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group-admin">
+                <label for="category">Kategori <span>*</span></label>
+                <select id="category" name="category" required>
+                    {% for c in categories %}
+                        <option value="{{ c }}"
+                                {% if link['category'] == c %}selected{% endif %}>
+                            {{ c }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group-admin">
+                <label for="sort_order">Urutan Tampilan <span>*</span></label>
+                <select id="sort_order" name="sort_order" required>
+                    {% for number in range(1, 11) %}
+                        <option value="{{ number }}"
+                                {% if link['sort_order'] == number %}selected{% endif %}>
+                            Urutan {{ number }}{% if number == 1 %} (paling atas){% elif number == 10 %} (paling bawah){% endif %}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+        </div>
+
+        <div class="form-group-admin">
+
+            <label>Ikon <span>*</span></label>
+
+            <div class="icon-picker">
+
+                {% for key, label in icon_labels %}
+                <label class="icon-opt">
+                    <input type="radio" name="icon" value="{{ key }}" required
+                           {% if link['icon'] == key %}checked{% endif %}>
+                    <span class="icon-box">
+                        {{ ikon(key) }}
+                        <small>{{ label }}</small>
+                    </span>
+                </label>
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+
+            <a href="{{ url_for('admin_dashboard') }}" class="btn-back">
+                ← Kembali
+            </a>
+
+            <button type="submit" class="btn-save">✓ Simpan Perubahan</button>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

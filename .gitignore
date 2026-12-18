@@ -1,0 +1,27 @@
+# Rahasia (jangan pernah masuk GitHub)
+.env
+
+# Database (berisi akun admin dan data klik)
+*.db
+database/*.db
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+instance/
+
+# Editor dan sistem operasi
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Log
+*.log

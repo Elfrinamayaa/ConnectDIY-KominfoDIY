@@ -1,0 +1,80 @@
+{% extends 'admin/base.html' %}
+{% from '_ikon.html' import ikon %}
+
+{% block title %}Statistik Klik{% endblock %}
+{% block crumb %}Statistik Klik{% endblock %}
+{% block heading %}Statistik Klik{% endblock %}
+
+{% block subheading %}
+    <p>Pantau seberapa sering tautan diklik pengunjung</p>
+{% endblock %}
+
+
+{% block content %}
+
+<section class="stats-two">
+
+    <!-- KLIK 7 HARI -->
+    <div class="panel">
+
+        <div class="panel-header">
+            <div>
+                <h3>Klik 7 Hari Terakhir</h3>
+                <p>Jumlah klik per hari (WIB)</p>
+            </div>
+        </div>
+
+        <div class="bar-chart">
+
+            {% for h in harian %}
+            <div class="bar-col">
+
+                <span class="bar-val">{{ h['n'] }}</span>
+
+                <div class="bar-track">
+                    <div class="bar-fill" style="height: {{ h['persen'] }}%"></div>
+                </div>
+
+                <span class="bar-label">{{ h['label'] }}</span>
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- PERINGKAT TAUTAN -->
+    <div class="panel">
+
+        <div class="panel-header">
+            <div>
+                <h3>Peringkat Tautan</h3>
+                <p>Total {{ total }} klik dari semua tautan</p>
+            </div>
+        </div>
+
+        {% for l in links %}
+        <div class="rank-row">
+
+            <div class="rank-top">
+                <span class="rank-name">{{ ikon(l['icon']) }} {{ l['title'] }}</span>
+                <strong>{{ l['click_count'] }}</strong>
+            </div>
+
+            <div class="rank-track">
+                <div class="rank-fill"
+                     style="width: {{ (l['click_count'] / maks_link * 100) | round | int }}%"></div>
+            </div>
+
+        </div>
+        {% else %}
+            <p class="recent-empty">Belum ada tautan.</p>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
