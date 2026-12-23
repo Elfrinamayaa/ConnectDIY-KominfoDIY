@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Halaman tidak ditemukan | ConnectDIY</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+
+<body>
+
+<div class="auth-card">
+
+    <div class="auth-logo">
+        <img src="{{ url_for('static', filename='images/logo.png') }}"
+             alt="Logo DIY">
+    </div>
+
+    <h1>Halaman tidak ditemukan</h1>
+
+    {% if publik %}
+
+        <p class="auth-sub">
+            Alamat yang kamu buka tidak ada. Periksa kembali penulisan
+            alamatnya, lalu coba lagi.
+        </p>
+
+        <button type="button" class="btn-main" id="tutup">Tutup</button>
+
+        <p class="auth-sub" id="catatan-tutup" style="display:none; margin-top:14px;">
+            Tab ini tidak bisa ditutup otomatis. Silakan tutup sendiri, lalu
+            buka lagi dengan alamat yang benar.
+        </p>
+
+        <script>
+            document.getElementById('tutup').addEventListener('click', function () {
+                window.close();
+
+                // kalau browser menolak menutup, beri petunjuk
+                setTimeout(function () {
+                    document.getElementById('catatan-tutup').style.display = 'block';
+                }, 300);
+            });
+        </script>
+
+    {% else %}
+
+        <p class="auth-sub">
+            Alamat yang kamu buka tidak ada, atau tautannya sudah dihapus.
+        </p>
+
+        <a href="{{ url_for('beranda') }}" class="btn-main">Ke beranda</a>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

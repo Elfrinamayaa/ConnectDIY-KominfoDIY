@@ -1,7 +1,9 @@
 # Rahasia (jangan pernah masuk GitHub)
 .env
+firebase-key.json
+*firebase-adminsdk*.json
 
-# Database (berisi akun admin dan data klik)
+# Database lama
 *.db
 database/*.db
 

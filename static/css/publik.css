@@ -1,0 +1,378 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* =================================
+   TEMA WARNA
+   (dipilih lewat class di <body>)
+
+   --bg1/--bg2 : warna latar halaman
+   --p-*       : warna teks, tombol, dan ikon
+================================= */
+
+body.tema-marun {
+    --bg1: #6b1a2d;
+    --bg2: #2a0712;
+    --ov1: rgba(90, 20, 36, 0.55);
+    --ov2: rgba(30, 5, 12, 0.86);
+
+    --p-text: #ffffff;
+    --p-muted: rgba(255, 255, 255, 0.78);
+    --p-btn: #fff7ec;
+    --p-btn-text: #4d0f1e;
+    --p-btn-ico: #4d0f1e;
+    --p-btn-ico-text: #fff7ec;
+    --p-soft: rgba(255, 255, 255, 0.14);
+}
+
+body.tema-biru {
+    --bg1: #2554a8;
+    --bg2: #071634;
+    --ov1: rgba(23, 58, 120, 0.55);
+    --ov2: rgba(6, 18, 44, 0.86);
+
+    --p-text: #ffffff;
+    --p-muted: rgba(255, 255, 255, 0.78);
+    --p-btn: #f3f7ff;
+    --p-btn-text: #173a78;
+    --p-btn-ico: #173a78;
+    --p-btn-ico-text: #f3f7ff;
+    --p-soft: rgba(255, 255, 255, 0.14);
+}
+
+body.tema-hijau {
+    --bg1: #1f7f5a;
+    --bg2: #04201a;
+    --ov1: rgba(20, 87, 62, 0.55);
+    --ov2: rgba(4, 28, 20, 0.86);
+
+    --p-text: #ffffff;
+    --p-muted: rgba(255, 255, 255, 0.78);
+    --p-btn: #f2fbf6;
+    --p-btn-text: #14573e;
+    --p-btn-ico: #14573e;
+    --p-btn-ico-text: #f2fbf6;
+    --p-soft: rgba(255, 255, 255, 0.14);
+}
+
+/* Netral: warna foto tidak ditimpa warna tema, hanya digelapkan sedikit */
+body.tema-netral {
+    --bg1: #55555c;
+    --bg2: #17171a;
+    --ov1: rgba(0, 0, 0, 0.15);
+    --ov2: rgba(0, 0, 0, 0.55);
+
+    --p-text: #ffffff;
+    --p-muted: rgba(255, 255, 255, 0.82);
+    --p-btn: rgba(255, 255, 255, 0.94);
+    --p-btn-text: #1d1d1f;
+    --p-btn-ico: #1d1d1f;
+    --p-btn-ico-text: #ffffff;
+    --p-soft: rgba(255, 255, 255, 0.16);
+}
+
+body.tema-netral.ada-foto .judul,
+body.tema-netral.ada-foto .subjudul,
+body.tema-netral.ada-foto .grup,
+body.tema-netral.ada-foto .kaki,
+body.tema-netral.ada-foto .info {
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* Putih */
+body.tema-polos {
+    --bg1: #f6f4f0;
+    --bg2: #f6f4f0;
+    --ov1: rgba(0, 0, 0, 0.35);
+    --ov2: rgba(0, 0, 0, 0.70);
+
+    --p-text: #1d1d1f;
+    --p-muted: #77737a;
+    --p-btn: #1d1d1f;
+    --p-btn-text: #ffffff;
+    --p-btn-ico: #ffffff;
+    --p-btn-ico-text: #1d1d1f;
+    --p-soft: rgba(0, 0, 0, 0.06);
+}
+
+/* Hitam */
+body.tema-gelap {
+    --bg1: #111114;
+    --bg2: #111114;
+    --ov1: rgba(0, 0, 0, 0.35);
+    --ov2: rgba(0, 0, 0, 0.75);
+
+    --p-text: #ffffff;
+    --p-muted: #a3a0a8;
+    --p-btn: #25252b;
+    --p-btn-text: #ffffff;
+    --p-btn-ico: #ffffff;
+    --p-btn-ico-text: #111114;
+    --p-soft: rgba(255, 255, 255, 0.08);
+}
+
+:root {
+    --gold: #d6b45f;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--p-text);
+
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+
+    padding: 52px 18px 36px;
+
+    background: linear-gradient(175deg, var(--bg1), var(--bg2));
+    background-attachment: fixed;
+}
+
+/* kalau pengguna memakai foto latar sendiri */
+body.ada-foto {
+    background:
+        linear-gradient(180deg, var(--ov1), var(--ov2)),
+        var(--foto) center / cover no-repeat;
+    background-attachment: fixed;
+
+    /* di atas foto, tulisan dibuat putih */
+    --p-text: #ffffff;
+    --p-muted: rgba(255, 255, 255, 0.82);
+    --p-soft: rgba(255, 255, 255, 0.16);
+}
+
+/* putih + foto: tombol putih, ikon gelap */
+body.tema-polos.ada-foto {
+    --p-btn: rgba(255, 255, 255, 0.94);
+    --p-btn-text: #1d1d1f;
+    --p-btn-ico: #1d1d1f;
+    --p-btn-ico-text: #ffffff;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* =================================
+   ISI HALAMAN (tanpa kartu & bingkai)
+================================= */
+
+.kartu {
+    width: 100%;
+    max-width: 420px;
+}
+
+
+/* =================================
+   HERO
+================================= */
+
+.hero {
+    text-align: center;
+}
+
+.logo {
+    width: 104px;
+    height: 104px;
+    margin: 0 auto 16px;
+
+    background: #fff;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.logo.logo-bawaan img {
+    width: 82%;
+    height: 82%;
+    object-fit: contain;
+}
+
+.judul {
+    color: var(--p-text);
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    line-height: 1.25;
+    word-break: break-word;
+}
+
+.subjudul {
+    display: inline-block;
+    max-width: 100%;
+
+    margin-top: 8px;
+
+    color: var(--p-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* =================================
+   BANNER INFO
+================================= */
+
+.info {
+    margin-top: 22px;
+    padding: 14px 24px;
+
+    background: var(--p-soft);
+    color: var(--p-text);
+    border-radius: 44px;
+    text-align: center;
+
+    font-size: 13px;
+    line-height: 1.6;
+    word-break: break-word;
+}
+
+
+/* =================================
+   TAUTAN
+================================= */
+
+.grup {
+    margin: 26px 0 12px;
+
+    color: var(--p-muted);
+    text-align: center;
+    padding-left: 4px;   /* mengimbangi jarak huruf di ujung kanan */
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.pill {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    margin-bottom: 12px;
+    padding: 9px 20px 9px 9px;
+
+    background: var(--p-btn);
+    border-radius: 44px;
+
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+
+    transition: 0.2s;
+}
+
+.pill:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.pill-ico {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+
+    background: var(--p-btn-ico);
+    color: var(--p-btn-ico-text);
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pill-ico .ic {
+    width: 22px;
+    height: 22px;
+}
+
+.pill-txt {
+    flex: 1;
+    min-width: 0;
+
+    color: var(--p-btn-text);
+    font-size: 15px;
+    font-weight: 600;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pill-arr {
+    color: var(--p-btn-text);
+    opacity: 0.7;
+    font-size: 22px;
+    line-height: 1;
+}
+
+.kosong {
+    margin-top: 28px;
+    text-align: center;
+    color: var(--p-muted);
+    font-size: 13px;
+}
+
+.kaki {
+    margin-top: 28px;
+    text-align: center;
+    color: var(--p-muted);
+    font-size: 11px;
+}
+
+.kaki a {
+    color: var(--p-text);
+    font-weight: 600;
+}
+
+.ic {
+    display: block;
+}
+
+
+/* =================================
+   BENTUK TOMBOL
+   oval (bawaan) / kotak membulat / kotak
+================================= */
+
+body.bentuk-membulat .pill { border-radius: 14px; }
+body.bentuk-membulat .pill-ico { border-radius: 10px; }
+body.bentuk-membulat .info { border-radius: 14px; padding: 14px 16px; }
+
+body.bentuk-kotak .pill { border-radius: 0; }
+body.bentuk-kotak .pill-ico { border-radius: 0; }
+body.bentuk-kotak .info { border-radius: 0; padding: 14px 16px; }
+
+
+/* =================================
+   HP
+================================= */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 40px 16px 28px;
+    }
+
+    .judul {
+        font-size: 24px;
+    }
+}

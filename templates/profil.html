@@ -1,0 +1,143 @@
+{% extends layout %}
+
+{% block title %}Profil Saya{% endblock %}
+{% block crumb %}Profil Saya{% endblock %}
+{% block heading %}Profil Saya{% endblock %}
+
+
+{% block content %}
+
+<form method="POST" class="panel form-panel" autocomplete="off">
+
+
+    <!-- AKUN -->
+    <h3 class="form-section">Data akun</h3>
+
+    <div class="form-row">
+
+        <div class="form-group-admin">
+            <label for="display_name">Nama <span>*</span></label>
+            <input type="text" id="display_name" name="display_name"
+                   value="{{ v['display_name'] }}" maxlength="40" required>
+            {% if akun['role'] != 'admin' %}
+                <small>Nama ini juga menjadi judul di halaman publikmu.</small>
+            {% endif %}
+        </div>
+
+        <div class="form-group-admin">
+            <label for="username">Username <span>*</span></label>
+            <input type="text" id="username" name="username"
+                   value="{{ v['username'] }}" maxlength="20"
+                   pattern="[a-z0-9_]{3,20}" required>
+            {% if akun['role'] != 'admin' %}
+                <small>
+                    Huruf kecil, angka, dan _ (3-20 karakter). Kalau diganti,
+                    alamat halaman publikmu ikut berubah.
+                </small>
+            {% else %}
+                <small>Huruf kecil, angka, dan _ (3-20 karakter).</small>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <div class="form-group-admin">
+        <label for="email">Email <span>*</span></label>
+        <input type="email" id="email" name="email"
+               value="{{ v['email'] }}" required>
+        <small>Email dipakai untuk masuk.</small>
+    </div>
+
+    <p class="form-hint">
+        Bergabung sejak {{ akun['created_at'] | tanggal }}
+        {% if akun['role'] != 'admin' %}
+            &middot; Halaman publik:
+            <a href="{{ url_for('public_page', username=akun['username']) }}"
+               target="_blank">{{ request.host_url }}u/{{ akun['username'] }}</a>
+        {% endif %}
+    </p>
+
+
+    <!-- PASSWORD -->
+    <h3 class="form-section">Ganti password</h3>
+
+    <p class="form-hint form-hint-atas">
+        Kosongkan bagian ini kalau tidak ingin mengganti password.
+        Password saat ini juga dibutuhkan kalau kamu mengubah email.
+    </p>
+
+    <div class="form-group-admin">
+        <label for="password_lama">Password saat ini</label>
+        <input type="password" id="password_lama" name="password_lama"
+               autocomplete="current-password">
+    </div>
+
+    <div class="form-row">
+
+        <div class="form-group-admin">
+            <label for="password_baru">Password baru</label>
+            <input type="password" id="password_baru" name="password_baru"
+                   minlength="8" autocomplete="new-password">
+            <small>Minimal 8 karakter.</small>
+        </div>
+
+        <div class="form-group-admin">
+            <label for="konfirmasi">Ulangi password baru</label>
+            <input type="password" id="konfirmasi" name="konfirmasi"
+                   autocomplete="new-password">
+        </div>
+
+    </div>
+
+    <label class="check-row">
+        <input type="checkbox" id="lihat-sandi">
+        Tampilkan password
+    </label>
+
+
+    <div class="form-actions">
+
+        {% if akun['role'] == 'admin' %}
+            <a href="{{ url_for('admin_dashboard') }}" class="btn-back">← Kembali</a>
+        {% else %}
+            <a href="{{ url_for('dashboard') }}" class="btn-back">← Kembali</a>
+        {% endif %}
+
+        <button type="submit" class="btn-save">Simpan Profil</button>
+
+    </div>
+
+</form>
+
+{% endblock %}
+
+
+{% block scripts %}
+<script>
+    // Peringatan kalau username diganti
+    var usernameAwal = "{{ akun['username'] }}";
+
+    document.querySelector('form.form-panel').addEventListener('submit', function (e) {
+        var baru = document.getElementById('username').value.trim().toLowerCase();
+
+        if (baru !== usernameAwal) {
+            var ok = confirm(
+                'Mengganti username mengubah alamat halaman publikmu menjadi ' +
+                '/u/' + baru + '. Alamat lama tidak berlaku lagi dan harus ' +
+                'dibagikan ulang. Lanjutkan?'
+            );
+
+            if (!ok) { e.preventDefault(); }
+        }
+    });
+
+    // Tampilkan / sembunyikan semua kolom password sekaligus
+    document.getElementById('lihat-sandi').addEventListener('change', function () {
+        var tipe = this.checked ? 'text' : 'password';
+
+        ['password_lama', 'password_baru', 'konfirmasi'].forEach(function (id) {
+            document.getElementById(id).type = tipe;
+        });
+    });
+</script>
+{% endblock %}

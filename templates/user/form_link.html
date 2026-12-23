@@ -1,0 +1,95 @@
+{% extends 'user/base.html' %}
+{% from '_ikon.html' import ikon %}
+
+{% set judul = 'Tambah Tautan' if mode == 'tambah' else 'Edit Tautan' %}
+
+{% block title %}{{ judul }}{% endblock %}
+{% block crumb %}{{ judul }}{% endblock %}
+{% block heading %}{{ judul }}{% endblock %}
+
+
+{% block content %}
+
+<div class="panel form-panel">
+
+    <form method="POST">
+
+        <div class="form-row">
+
+            <div class="form-group-admin">
+                <label for="title">Nama tautan <span>*</span></label>
+                <input type="text" id="title" name="title"
+                       value="{{ link['title'] }}" maxlength="40"
+                       placeholder="Contoh: Website Resmi" required>
+            </div>
+
+            <div class="form-group-admin">
+                <label for="url">URL <span>*</span></label>
+                <input type="text" id="url" name="url"
+                       value="{{ link['url'] }}" maxlength="500"
+                       placeholder="https://contoh.com" required>
+                <small>Harus diawali http:// atau https://</small>
+            </div>
+
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group-admin">
+                <label for="category">Kategori <span>*</span></label>
+                <select id="category" name="category" required>
+                    {% for c in categories %}
+                        <option value="{{ c }}"
+                                {{ 'selected' if link['category'] == c else '' }}>
+                            {{ c }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group-admin">
+                <label for="sort_order">Urutan <span>*</span></label>
+                <input type="number" id="sort_order" name="sort_order"
+                       value="{{ link['sort_order'] }}" min="1" max="20" required>
+                <small>Angka kecil tampil lebih atas.</small>
+            </div>
+
+        </div>
+
+        <div class="form-group-admin">
+
+            <label>Ikon <span>*</span></label>
+
+            <div class="icon-picker">
+                {% for key, label in icon_labels %}
+                    <label class="icon-opt">
+                        <input type="radio" name="icon" value="{{ key }}"
+                               {{ 'checked' if link['icon'] == key else '' }}
+                               {{ 'required' if loop.first else '' }}>
+                        <span class="icon-box">
+                            {{ ikon(key) }}
+                            <small>{{ label }}</small>
+                        </span>
+                    </label>
+                {% endfor %}
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+
+            <a href="{{ url_for('dashboard') }}#tautan" class="btn-back">
+                ← Kembali
+            </a>
+
+            <button type="submit" class="btn-save">
+                {{ 'Simpan Tautan' if mode == 'tambah' else 'Simpan Perubahan' }}
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

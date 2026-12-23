@@ -1,0 +1,121 @@
+{% extends 'admin/base.html' %}
+{% from '_ikon.html' import ikon %}
+
+{% block title %}Semua Tautan{% endblock %}
+{% block crumb %}Semua Tautan{% endblock %}
+{% block heading %}Semua Tautan{% endblock %}
+
+{% block topsearch %}
+    <input type="text" id="cari-atas" class="search-top"
+           placeholder="Cari tautan...">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <div>
+            <h3>Tautan Semua Pengguna</h3>
+            <p>{{ tautan | length }} tautan, dari yang terbaru</p>
+        </div>
+
+        <div class="panel-tools">
+            <input type="text" id="cari" class="search-input"
+                   placeholder="Cari judul, alamat, pemilik...">
+        </div>
+
+    </div>
+
+    <div class="table-wrapper">
+        <table id="tabel-data">
+
+            <thead>
+                <tr>
+                    <th>TAUTAN</th>
+                    <th>PEMILIK</th>
+                    <th>KATEGORI</th>
+                    <th>KLIK</th>
+                    <th>STATUS</th>
+                    <th>AKSI</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for l in tautan %}
+                <tr>
+
+                    <td class="cell-title" data-label="TAUTAN">
+                        <div class="link-name">
+                            <div class="link-ico">{{ ikon(l['icon']) }}</div>
+                            <div>
+                                <strong>{{ l['title'] }}</strong>
+                                <small>
+                                    {{ l['url'] | replace('https://', '') | replace('http://', '') | truncate(30, True, '...') }}
+                                </small>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td data-label="PEMILIK">
+                        <a href="{{ url_for('admin_pengguna_detail', username=l['username']) }}"
+                           class="tautan-pemilik">
+                            {{ l['pemilik'] }}
+                            <small>@{{ l['username'] }}</small>
+                        </a>
+                    </td>
+
+                    <td data-label="KATEGORI">
+                        <span class="tag">{{ l['category'] }}</span>
+                    </td>
+
+                    <td data-label="KLIK">
+                        <strong class="click-num">{{ l.get('click_count', 0) }}</strong>
+                    </td>
+
+                    <td data-label="STATUS">
+                        {% if l.get('is_active', True) %}
+                            <span class="tag tag-aktif">Aktif</span>
+                        {% else %}
+                            <span class="tag tag-mati">Nonaktif</span>
+                        {% endif %}
+                    </td>
+
+                    <td data-label="AKSI">
+                        <div class="action-buttons">
+
+                            <a href="{{ l['url'] }}" target="_blank" rel="noopener"
+                               class="btn-view" title="Buka tautan">{{ ikon('lihat') }}</a>
+
+                            <form method="POST"
+                                  action="{{ url_for('admin_hapus_tautan', link_id=l['id']) }}"
+                                  data-konfirmasi="Hapus tautan &quot;{{ l['title'] }}&quot; milik @{{ l['username'] }}?">
+                                <input type="hidden" name="kembali" value="{{ request.path }}">
+                                <button type="submit" class="btn-delete"
+                                        title="Hapus tautan">{{ ikon('hapus') }}</button>
+                            </form>
+
+                        </div>
+                    </td>
+
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="empty-state">Belum ada tautan.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+{% include 'admin/_cari.html' %}
+{% endblock %}

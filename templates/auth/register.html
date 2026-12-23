@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Daftar | ConnectDIY</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+
+<body>
+
+<div class="auth-card">
+
+    <div class="auth-logo">
+        <img src="{{ url_for('static', filename='images/logo.png') }}"
+             alt="Logo DIY">
+    </div>
+
+    <h1>Buat Akun ConnectDIY</h1>
+    <p class="auth-sub">Satu halaman untuk semua tautanmu</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('register') }}">
+
+        <div class="field">
+            <label for="display_name">Nama tampilan</label>
+            <input type="text" id="display_name" name="display_name"
+                   value="{{ form.get('display_name', '') }}"
+                   placeholder="Contoh: Toko Maya" maxlength="40" required autofocus>
+        </div>
+
+        <div class="field">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username"
+                   value="{{ form.get('username', '') }}"
+                   placeholder="tokomaya" maxlength="20"
+                   autocomplete="username" required>
+            <small>Alamat halamanmu nanti: /u/<b>username</b></small>
+        </div>
+
+        <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email"
+                   value="{{ form.get('email', '') }}"
+                   placeholder="nama@email.com" autocomplete="email" required>
+        </div>
+
+        <div class="two-col">
+
+            <div class="field">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password"
+                       placeholder="Min. 8 karakter"
+                       autocomplete="new-password" required>
+            </div>
+
+            <div class="field">
+                <label for="confirm">Ulangi password</label>
+                <input type="password" id="confirm" name="confirm"
+                       placeholder="Ketik lagi"
+                       autocomplete="new-password" required>
+            </div>
+
+        </div>
+
+        <label class="show-pass">
+            <input type="checkbox" data-show="password,confirm">
+            Tampilkan password
+        </label>
+
+        <button type="submit" class="btn-main">Daftar</button>
+
+    </form>
+
+    <p class="auth-switch">
+        Sudah punya akun?
+        <a href="{{ url_for('login') }}">Masuk</a>
+    </p>
+
+    <p class="auth-foot">© 2026 ConnectDIY</p>
+
+</div>
+
+<script>
+    // Centang "Tampilkan password"
+    document.querySelectorAll('[data-show]').forEach(function (cb) {
+        cb.addEventListener('change', function () {
+            document.querySelectorAll(cb.dataset.show.split(',').map(function (id) {
+                return '#' + id;
+            }).join(',')).forEach(function (input) {
+                input.type = cb.checked ? 'text' : 'password';
+            });
+        });
+    });
+
+    // Notifikasi hilang otomatis
+    document.querySelectorAll('.alert').forEach(function (a) {
+        setTimeout(function () { a.style.display = 'none'; }, 7000);
+    });
+</script>
+
+</body>
+</html>

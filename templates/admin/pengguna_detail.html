@@ -1,0 +1,192 @@
+{% extends 'admin/base.html' %}
+{% from '_ikon.html' import ikon %}
+
+{% block title %}@{{ u['username'] }}{% endblock %}
+{% block crumb %}Pengguna / @{{ u['username'] }}{% endblock %}
+{% block heading %}{{ u['display_name'] }}{% endblock %}
+
+
+{% block content %}
+
+<!-- PROFIL -->
+<section class="panel profil-admin">
+
+    <div class="link-ico avatar-besar avatar-teks">{{ u['username'][0]|upper }}</div>
+
+    <div class="profil-info">
+
+        <h3>
+            {{ u['display_name'] }}
+            {% if u.get('role') == 'admin' %}
+                <span class="tag tag-admin">Admin</span>
+            {% endif %}
+        </h3>
+
+        <dl>
+            <div><dt>Username</dt><dd>@{{ u['username'] }}</dd></div>
+            <div><dt>Email</dt><dd>{{ u['email'] }}</dd></div>
+            <div><dt>Bergabung</dt><dd>{{ u['created_at'] | tanggal }}</dd></div>
+            {% if u.get('role') != 'admin' %}
+            <div><dt>Halaman publik</dt>
+                <dd>
+                    <a href="{{ url_for('public_page', username=u['username']) }}"
+                       target="_blank">/u/{{ u['username'] }}</a>
+                </dd>
+            </div>
+            {% endif %}
+        </dl>
+
+    </div>
+
+    <div class="profil-aksi">
+
+        <a href="{{ url_for('admin_pengguna') }}" class="btn-back">← Kembali</a>
+
+        {% if u.get('role') != 'admin' %}
+        <form method="POST"
+              action="{{ url_for('admin_hapus_pengguna', username=u['username']) }}"
+              data-konfirmasi="Hapus akun @{{ u['username'] }} beserta SEMUA tautan dan fotonya? Tindakan ini tidak bisa dibatalkan.">
+            <button type="submit" class="btn-bahaya">
+                {{ ikon('hapus') }} Hapus Akun
+            </button>
+        </form>
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- STATISTIK -->
+<section class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon ic-gold">{{ ikon('tautan') }}</div>
+        <div class="stat-info">
+            <p>Total Tautan</p>
+            <h2>{{ u['jumlah_tautan'] }}</h2>
+            <span>Dibuat pengguna ini</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon ic-green">{{ ikon('centang') }}</div>
+        <div class="stat-info">
+            <p>Tautan Aktif</p>
+            <h2>{{ u['jumlah_aktif'] }}</h2>
+            <span>Tampil di halaman publik</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon ic-red">{{ ikon('jam') }}</div>
+        <div class="stat-info">
+            <p>Tautan Nonaktif</p>
+            <h2>{{ u['jumlah_tautan'] - u['jumlah_aktif'] }}</h2>
+            <span>Disembunyikan dari publik</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon ic-blue">{{ ikon('klik') }}</div>
+        <div class="stat-info">
+            <p>Total Klik</p>
+            <h2>{{ u['total_klik'] }}</h2>
+            <span>Dari semua tautannya</span>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- TAUTAN MILIK PENGGUNA -->
+<div class="panel">
+
+    <div class="panel-header">
+        <div>
+            <h3>Tautan @{{ u['username'] }}</h3>
+            <p>Admin hanya bisa melihat dan menghapus</p>
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+
+            <thead>
+                <tr>
+                    <th>TAUTAN</th>
+                    <th>KATEGORI</th>
+                    <th>URUTAN</th>
+                    <th>KLIK</th>
+                    <th>STATUS</th>
+                    <th>AKSI</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for l in tautan %}
+                <tr>
+
+                    <td class="cell-title" data-label="TAUTAN">
+                        <div class="link-name">
+                            <div class="link-ico">{{ ikon(l['icon']) }}</div>
+                            <div>
+                                <strong>{{ l['title'] }}</strong>
+                                <small>
+                                    {{ l['url'] | replace('https://', '') | replace('http://', '') | truncate(30, True, '...') }}
+                                </small>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td data-label="KATEGORI">
+                        <span class="tag">{{ l['category'] }}</span>
+                    </td>
+
+                    <td data-label="URUTAN">{{ l.get('sort_order', '-') }}</td>
+
+                    <td data-label="KLIK">
+                        <strong class="click-num">{{ l.get('click_count', 0) }}</strong>
+                    </td>
+
+                    <td data-label="STATUS">
+                        {% if l.get('is_active', True) %}
+                            <span class="tag tag-aktif">Aktif</span>
+                        {% else %}
+                            <span class="tag tag-mati">Nonaktif</span>
+                        {% endif %}
+                    </td>
+
+                    <td data-label="AKSI">
+                        <div class="action-buttons">
+
+                            <a href="{{ l['url'] }}" target="_blank" rel="noopener"
+                               class="btn-view" title="Buka tautan">{{ ikon('lihat') }}</a>
+
+                            <form method="POST"
+                                  action="{{ url_for('admin_hapus_tautan', link_id=l['id']) }}"
+                                  data-konfirmasi="Hapus tautan &quot;{{ l['title'] }}&quot;?">
+                                <input type="hidden" name="kembali" value="{{ request.path }}">
+                                <button type="submit" class="btn-delete"
+                                        title="Hapus tautan">{{ ikon('hapus') }}</button>
+                            </form>
+
+                        </div>
+                    </td>
+
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="empty-state">
+                        Pengguna ini belum membuat tautan.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

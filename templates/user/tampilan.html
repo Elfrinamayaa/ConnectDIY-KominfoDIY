@@ -1,0 +1,197 @@
+{% extends 'user/base.html' %}
+{% from '_ikon.html' import ikon %}
+
+{% block title %}Tampilan Halaman{% endblock %}
+{% block crumb %}Tampilan Halaman{% endblock %}
+{% block heading %}Tampilan Halaman{% endblock %}
+
+
+{% block content %}
+
+<form method="POST" enctype="multipart/form-data" class="panel form-panel">
+
+
+    <!-- IDENTITAS -->
+    <h3 class="form-section">Identitas</h3>
+
+    <div class="form-row">
+
+        <div class="form-group-admin">
+            <label for="display_name">Nama tampilan <span>*</span></label>
+            <input type="text" id="display_name" name="display_name"
+                   value="{{ v['display_name'] }}" maxlength="40" required>
+            <small>Judul besar di halaman publikmu.</small>
+        </div>
+
+        <div class="form-group-admin">
+            <label for="subtitle">Deskripsi singkat</label>
+            <input type="text" id="subtitle" name="subtitle"
+                   value="{{ v['subtitle'] }}" maxlength="80"
+                   placeholder="Contoh: Kopi dan roti rumahan">
+            <small>Tampil di bawah nama. Boleh dikosongkan.</small>
+        </div>
+
+    </div>
+
+
+    <!-- BANNER INFO -->
+    <h3 class="form-section">Banner info</h3>
+
+    <div class="form-group-admin">
+        <label for="info_banner">Teks banner</label>
+        <textarea id="info_banner" name="info_banner" rows="3"
+                  maxlength="160"
+                  placeholder="Contoh: Buka Senin-Sabtu, 08.00-17.00 WIB">{{ v['info_banner'] }}</textarea>
+        <small>Maksimal 160 karakter.</small>
+    </div>
+
+    <label class="check-row">
+        <input type="checkbox" name="info_active"
+               {{ 'checked' if v['info_active'] else '' }}>
+        Tampilkan banner di halaman publik
+    </label>
+
+
+    <!-- TEMA -->
+    <h3 class="form-section">Tema warna</h3>
+
+    <div class="theme-picker">
+        {% for kode, nama, c1, c2 in tema_list %}
+            <label class="theme-opt">
+                <input type="radio" name="theme" value="{{ kode }}"
+                       {{ 'checked' if v['theme'] == kode else '' }}>
+                <span class="theme-box">
+                    <span class="theme-swatch"
+                          style="background: linear-gradient(135deg, {{ c1 }}, {{ c2 }});"></span>
+                    <small>{{ nama }}</small>
+                </span>
+            </label>
+        {% endfor %}
+    </div>
+
+
+    <!-- BENTUK TOMBOL -->
+    <h3 class="form-section">Bentuk tombol</h3>
+
+    <div class="shape-picker">
+        {% for kode, nama in bentuk_list %}
+            <label class="shape-opt">
+                <input type="radio" name="button_style" value="{{ kode }}"
+                       {{ 'checked' if v['button_style'] == kode else '' }}>
+                <span class="shape-box">
+                    <span class="shape-demo shape-{{ kode }}"></span>
+                    <small>{{ nama }}</small>
+                </span>
+            </label>
+        {% endfor %}
+    </div>
+
+
+    <!-- LOGO -->
+    <h3 class="form-section">Logo</h3>
+
+    <div class="upload-row">
+
+        <div class="thumb thumb-logo {{ '' if logo else 'bawaan' }}">
+            <img id="pv-logo"
+                 src="{{ logo or url_for('static', filename='images/logo.png') }}"
+                 alt="Logo">
+        </div>
+
+        <div class="upload-info">
+            <input type="file" id="logo" name="logo"
+                   accept="image/png,image/jpeg,image/webp">
+            <small>
+                JPG, PNG, atau WebP, maksimal 10 MB. Otomatis dipotong
+                persegi dan dikecilkan.
+            </small>
+
+            {% if logo %}
+                <label class="check-row">
+                    <input type="checkbox" name="hapus_logo">
+                    Hapus logo (kembali ke logo bawaan)
+                </label>
+            {% endif %}
+        </div>
+
+    </div>
+
+
+    <!-- FOTO LATAR -->
+    <h3 class="form-section">Foto latar</h3>
+
+    <div class="upload-row">
+
+        <div class="thumb thumb-bg" id="pv-bg"
+             {% if foto %}style="background-image: url('{{ foto }}')"{% endif %}>
+            {% if not foto %}<span class="thumb-kosong">Tanpa foto</span>{% endif %}
+        </div>
+
+        <div class="upload-info">
+            <input type="file" id="background" name="background"
+                   accept="image/png,image/jpeg,image/webp">
+            <small>
+                JPG, PNG, atau WebP, maksimal 10 MB. Foto akan diberi lapisan
+                warna tema supaya tulisan tetap terbaca.
+            </small>
+
+            {% if foto %}
+                <label class="check-row">
+                    <input type="checkbox" name="hapus_background">
+                    Hapus foto latar (kembali ke warna tema)
+                </label>
+            {% endif %}
+        </div>
+
+    </div>
+
+
+    <div class="form-actions">
+
+        <a href="{{ url_for('dashboard') }}" class="btn-back">← Kembali</a>
+
+        <button type="submit" class="btn-save">Simpan Tampilan</button>
+
+    </div>
+
+</form>
+
+{% endblock %}
+
+
+{% block scripts %}
+<script>
+    var MAKS = 10 * 1024 * 1024;
+
+    // Pratinjau gambar yang baru dipilih + cek ukuran
+    function pantau(idInput, aksi) {
+        var input = document.getElementById(idInput);
+
+        input.addEventListener('change', function () {
+            var f = input.files[0];
+
+            if (!f) { return; }
+
+            if (f.size > MAKS) {
+                alert('Ukuran file maksimal 10 MB.');
+                input.value = '';
+                return;
+            }
+
+            aksi(URL.createObjectURL(f));
+        });
+    }
+
+    pantau('logo', function (url) {
+        var img = document.getElementById('pv-logo');
+        img.src = url;
+        img.parentNode.classList.remove('bawaan');
+    });
+
+    pantau('background', function (url) {
+        var kotak = document.getElementById('pv-bg');
+        kotak.style.backgroundImage = "url('" + url + "')";
+        kotak.innerHTML = '';
+    });
+</script>
+{% endblock %}

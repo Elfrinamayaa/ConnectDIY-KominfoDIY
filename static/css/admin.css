@@ -1716,144 +1716,893 @@ tbody tr:hover {
     }
 }
 
+.preview-panel .phone{width:100%;max-width:240px;margin:0 auto;border-radius:26px;border:4px solid #2a0710;background:linear-gradient(170deg,#4a0c18,#2a0710);padding:18px 14px;text-align:center}
+.ph-logo{width:48px;height:48px;background:#fff;border:2px solid var(--gold);border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center}
+.ph-logo img{width:82%;height:82%;object-fit:contain}
+.ph-title{display:block;color:var(--gold-light);font-size:11px;font-weight:800}
+.ph-sub{border:1px solid var(--gold);border-radius:10px;color:var(--gold-light);font-size:7.5px;padding:4px 6px;margin:7px 0 10px}
+.ph-info{background:rgba(214,180,95,.12);border:1px solid rgba(214,180,95,.55);border-radius:10px;color:#f7e9c4;font-size:7.5px;text-align:left;padding:7px 9px;margin:8px 0 4px}
+.ph-group{text-align:left;color:#c9a968;font-size:7px;font-weight:600;letter-spacing:2px;margin:13px 3px 6px}
+.ph-pill{display:flex;align-items:center;gap:8px;border:1px solid var(--gold);border-radius:15px;background:rgba(0,0,0,.12);padding:5px 9px 5px 5px;margin-bottom:6px}
+.ph-ico{width:22px;height:22px;min-width:22px;background:var(--gold);color:var(--maroon);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.ph-ico .ic{width:12px;height:12px}
+.ph-txt{flex:1;min-width:0;color:#f7e9c4;font-size:9px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph-arr{color:var(--gold);font-size:10px}
+.ph-empty{color:#d9c3c0;font-size:8px;padding:10px 0}
+
+
 /* =================================
-   PRATINJAU HALAMAN PUBLIK (MIRIP ASLINYA)
+   PRATINJAU: TEMA, LOGO, FOTO LATAR
 ================================= */
 
-.preview-panel .phone {
-    width: 100%;
-    max-width: 240px;
-    margin: 0 auto;
+.phone.t-marun { --o1: rgba(90, 20, 36, 0.72);  --o2: rgba(47, 8, 19, 0.90); }
+.phone.t-biru  { --o1: rgba(23, 58, 120, 0.72); --o2: rgba(10, 27, 66, 0.90); }
+.phone.t-hijau { --o1: rgba(20, 87, 62, 0.72);  --o2: rgba(6, 44, 31, 0.90); }
+.phone.t-merah { --o1: rgba(165, 24, 42, 0.72); --o2: rgba(82, 7, 15, 0.90); }
 
-    border-radius: 26px;
-    border: 4px solid #2a0710;
+.preview-panel .phone.t-biru  { background: linear-gradient(170deg, #173a78, #0a1b42); }
+.preview-panel .phone.t-hijau { background: linear-gradient(170deg, #14573e, #062c1f); }
+.preview-panel .phone.t-merah { background: linear-gradient(170deg, #a5182a, #52070f); }
 
-    background: linear-gradient(170deg, #4a0c18, #2a0710);
-
-    padding: 18px 14px 18px;
-    text-align: center;
+.preview-panel .phone.ada-foto {
+    background:
+        linear-gradient(170deg, var(--o1), var(--o2)),
+        var(--foto) center / cover no-repeat;
 }
 
-.ph-logo {
-    width: 48px;
-    height: 48px;
+.ph-logo.custom {
+    overflow: hidden;
+}
+
+.ph-logo.custom img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* =================================
+   HALAMAN TAMPILAN
+================================= */
+
+.form-section {
+    color: var(--maroon);
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.form-section:not(:first-child) {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+}
+
+.theme-picker {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 640px;
+}
+
+.theme-opt {
+    position: relative;
+    display: block;
+    cursor: pointer;
+}
+
+.theme-opt input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.theme-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    padding: 12px 10px 10px;
+
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    transition: 0.2s;
+}
+
+.theme-swatch {
+    display: block;
+    width: 100%;
+    height: 46px;
+
+    border: 2px solid var(--gold);
+    border-radius: 9px;
+}
+
+.theme-box small {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.theme-opt:hover .theme-box {
+    border-color: var(--gold);
+}
+
+.theme-opt input:checked + .theme-box {
+    background: #fbf3de;
+    border-color: var(--maroon);
+    box-shadow: 0 0 0 2px rgba(214, 180, 95, 0.55);
+}
+
+.theme-opt input:focus-visible + .theme-box {
+    outline: 2px solid var(--gold);
+}
+
+.upload-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.thumb {
+    flex-shrink: 0;
 
     background: #fff;
     border: 2px solid var(--gold);
-    border-radius: 50%;
-
-    margin: 0 auto 8px;
+    overflow: hidden;
 
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-.ph-logo img {
+.thumb-logo {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+}
+
+.thumb-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.thumb-logo.bawaan img {
     width: 82%;
     height: 82%;
     object-fit: contain;
 }
 
-.ph-title {
-    display: block;
-    color: var(--gold-light);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.5px;
+.thumb-bg {
+    width: 96px;
+    height: 144px;
+
+    border-radius: 14px;
+    background-color: #f6efe3;
+    background-size: cover;
+    background-position: center;
 }
 
-.ph-sub {
-    border: 1px solid var(--gold);
-    border-radius: 10px;
-
-    color: var(--gold-light);
-    font-size: 7.5px;
-    line-height: 1.4;
-
-    padding: 4px 6px;
-    margin: 7px 0 10px;
+.thumb-kosong {
+    font-size: 10px;
+    color: var(--muted);
+    text-align: center;
+    padding: 4px;
 }
 
-.ph-info {
-    background: rgba(214, 180, 95, 0.12);
-    border: 1px solid rgba(214, 180, 95, 0.55);
-    border-radius: 10px;
-
-    color: #f7e9c4;
-    font-size: 7.5px;
-    line-height: 1.5;
-    text-align: left;
-
-    padding: 7px 9px;
-    margin-bottom: 4px;
-}
-
-.ph-group {
-    text-align: left;
-
-    color: #c9a968;
-    font-size: 7px;
-    font-weight: 600;
-    letter-spacing: 2px;
-
-    margin: 13px 3px 6px;
-}
-
-.ph-pill {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-
-    border: 1px solid var(--gold);
-    border-radius: 15px;
-
-    background: rgba(0, 0, 0, 0.12);
-
-    padding: 5px 9px 5px 5px;
-    margin-bottom: 6px;
-}
-
-.ph-ico {
-    width: 22px;
-    height: 22px;
-    min-width: 22px;
-
-    background: var(--gold);
-    color: var(--maroon);
-    border-radius: 50%;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.ph-ico .ic {
-    width: 12px;
-    height: 12px;
-}
-
-.ph-txt {
+.upload-info {
     flex: 1;
-    min-width: 0;
-
-    color: #f7e9c4;
-    font-size: 9px;
-    font-weight: 500;
-    text-align: left;
-
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    min-width: 220px;
 }
 
-.ph-arr {
-    color: var(--gold);
+.upload-info input[type="file"] {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+
+    padding: 9px;
+
+    background: #fff;
+    border: 1px dashed var(--gold);
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 12px;
+    color: var(--text);
+}
+
+.upload-info small {
+    display: block;
+    margin: 7px 0 10px;
+
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.upload-info .check-row {
+    font-size: 12px;
+}
+
+@media (max-width: 700px) {
+
+    .theme-picker {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* =================================
+   KAWUNG BARU
+   (motif lingkaran bertumpuk, sama
+   dengan halaman login)
+================================= */
+
+:root {
+    --kawung-emas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23d6b45f' stroke-opacity='0.16' stroke-width='1.2'%3E%3Ccircle cx='30' cy='30' r='30'/%3E%3Ccircle cx='90' cy='30' r='30'/%3E%3Ccircle cx='30' cy='90' r='30'/%3E%3Ccircle cx='90' cy='90' r='30'/%3E%3Ccircle cx='60' cy='60' r='30'/%3E%3C/g%3E%3C/svg%3E");
+    --kawung-marun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23842b43' stroke-opacity='0.07' stroke-width='1.2'%3E%3Ccircle cx='30' cy='30' r='30'/%3E%3Ccircle cx='90' cy='30' r='30'/%3E%3Ccircle cx='30' cy='90' r='30'/%3E%3Ccircle cx='90' cy='90' r='30'/%3E%3Ccircle cx='60' cy='60' r='30'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* area konten: krem dengan kawung marun yang sangat tipis */
+body {
+    background: var(--kawung-marun) repeat 0 0 / 120px 120px, var(--cream);
+    background-attachment: fixed;
+}
+
+/* sidebar */
+.sidebar {
+    background:
+        var(--kawung-emas) repeat 0 0 / 120px 120px,
+        linear-gradient(170deg, #4d0f1e, #2f0813);
+}
+
+/* bilah atas di HP */
+.mobile-bar {
+    background:
+        var(--kawung-emas) repeat 0 0 / 120px 120px,
+        linear-gradient(120deg, #4d0f1e, #2f0813);
+}
+
+/* banner selamat datang */
+.welcome-card::before {
+    background-image: var(--kawung-emas);
+    background-size: 120px 120px;
+    opacity: 1;
+}
+
+/* pratinjau halaman publik */
+.preview-panel .phone {
+    position: relative;
+    overflow: hidden;
+}
+
+.preview-panel .phone::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--kawung-emas) repeat 0 0 / 60px 60px;
+}
+
+.preview-panel .phone > * {
+    position: relative;
+}
+
+
+/* =================================
+   BENTUK TOMBOL + TEMA POLOS
+================================= */
+
+/* 6 pilihan tema: 3 kolom */
+.theme-picker {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.theme-swatch {
+    border-color: rgba(214, 180, 95, 0.9);
+}
+
+.form-hint {
+    display: block;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* pilihan bentuk tombol */
+.shape-picker {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    max-width: 640px;
+}
+
+.shape-opt {
+    position: relative;
+    display: block;
+    cursor: pointer;
+}
+
+.shape-opt input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.shape-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    padding: 14px 10px 10px;
+
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    transition: 0.2s;
+}
+
+.shape-demo {
+    display: block;
+    width: 100%;
+    height: 32px;
+
+    background: var(--maroon);
+    border: 2px solid var(--gold);
+}
+
+.shape-demo.shape-oval     { border-radius: 30px; }
+.shape-demo.shape-membulat { border-radius: 9px; }
+.shape-demo.shape-kotak    { border-radius: 0; }
+
+.shape-box small {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.shape-opt:hover .shape-box {
+    border-color: var(--gold);
+}
+
+.shape-opt input:checked + .shape-box {
+    background: #fbf3de;
+    border-color: var(--maroon);
+    box-shadow: 0 0 0 2px rgba(214, 180, 95, 0.55);
+}
+
+.shape-opt input:focus-visible + .shape-box {
+    outline: 2px solid var(--gold);
+}
+
+/* pratinjau: bentuk tombol */
+.phone.b-membulat .ph-pill { border-radius: 8px; }
+.phone.b-membulat .ph-ico  { border-radius: 6px; }
+.phone.b-membulat .ph-sub,
+.phone.b-membulat .ph-info { border-radius: 6px; }
+
+.phone.b-kotak .ph-pill,
+.phone.b-kotak .ph-ico,
+.phone.b-kotak .ph-sub,
+.phone.b-kotak .ph-info { border-radius: 0; }
+
+/* pratinjau: tema polos terang & gelap */
+.preview-panel .phone.t-polos,
+.preview-panel .phone.t-gelap {
+    border-color: #d8d2c8;
+    --pv-text: #1d1d1f;
+    --pv-muted: #77737a;
+    --pv-btn: #1d1d1f;
+    --pv-btn-text: #fff;
+    --pv-ico: #fff;
+    --pv-ico-text: #1d1d1f;
+    --pv-soft: rgba(0, 0, 0, 0.06);
+    background: #f6f4f0;
+}
+
+.preview-panel .phone.t-gelap {
+    border-color: #000;
+    --pv-text: #fff;
+    --pv-muted: #a3a0a8;
+    --pv-btn: #25252b;
+    --pv-soft: rgba(255, 255, 255, 0.08);
+    background: #111114;
+}
+
+.preview-panel .phone.t-polos::before,
+.preview-panel .phone.t-gelap::before {
+    display: none;
+}
+
+.phone.t-polos .ph-title,
+.phone.t-gelap .ph-title { color: var(--pv-text); }
+
+.phone.t-polos .ph-sub,
+.phone.t-gelap .ph-sub {
+    border: none;
+    color: var(--pv-muted);
+}
+
+.phone.t-polos .ph-info,
+.phone.t-gelap .ph-info {
+    border: none;
+    background: var(--pv-soft);
+    color: var(--pv-text);
+}
+
+.phone.t-polos .ph-group,
+.phone.t-gelap .ph-group { color: var(--pv-muted); }
+
+.phone.t-polos .ph-pill,
+.phone.t-gelap .ph-pill {
+    border: none;
+    background: var(--pv-btn);
+}
+
+.phone.t-polos .ph-ico,
+.phone.t-gelap .ph-ico {
+    background: var(--pv-ico);
+    color: var(--pv-ico-text);
+}
+
+.phone.t-polos .ph-txt,
+.phone.t-gelap .ph-txt,
+.phone.t-polos .ph-arr,
+.phone.t-gelap .ph-arr { color: var(--pv-btn-text, #fff); }
+
+.phone.t-polos .ph-empty,
+.phone.t-gelap .ph-empty { color: var(--pv-muted); }
+
+.preview-panel .phone.t-polos.ada-foto,
+.preview-panel .phone.t-gelap.ada-foto {
+    background:
+        linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.72)),
+        var(--foto) center / cover no-repeat;
+    --pv-text: #fff;
+    --pv-muted: rgba(255,255,255,.8);
+    --pv-soft: rgba(255,255,255,.16);
+}
+
+.preview-panel .phone.t-polos.ada-foto {
+    --pv-btn: rgba(255,255,255,.94);
+    --pv-btn-text: #1d1d1f;
+    --pv-ico: #1d1d1f;
+    --pv-ico-text: #fff;
+}
+
+@media (max-width: 480px) {
+    .shape-picker,
+    .theme-picker {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* =================================
+   SEMUA TEMA BERGAYA POLOS
+   (tema Merah dihapus; Marun, Biru, Hijau
+   kini tanpa kartu & bingkai seperti Putih/Hitam)
+================================= */
+
+/* 5 pilihan tema */
+.theme-picker {
+    grid-template-columns: repeat(5, 1fr);
+    max-width: 760px;
+}
+
+/* pratinjau: matikan motif kawung & bingkai */
+.preview-panel .phone.t-marun::before,
+.preview-panel .phone.t-biru::before,
+.preview-panel .phone.t-hijau::before {
+    display: none;
+}
+
+.preview-panel .phone.t-marun,
+.preview-panel .phone.t-biru,
+.preview-panel .phone.t-hijau {
+    border-color: #1b1b1f;
+    --pv-text: #fff;
+    --pv-muted: rgba(255, 255, 255, 0.8);
+    --pv-soft: rgba(255, 255, 255, 0.14);
+}
+
+.preview-panel .phone.t-marun {
+    background: linear-gradient(175deg, #6b1a2d, #2a0712);
+    --pv-btn: #fff7ec; --pv-btn-text: #4d0f1e; --pv-ico: #4d0f1e; --pv-ico-text: #fff7ec;
+}
+
+.preview-panel .phone.t-biru {
+    background: linear-gradient(175deg, #2554a8, #071634);
+    --pv-btn: #f3f7ff; --pv-btn-text: #173a78; --pv-ico: #173a78; --pv-ico-text: #f3f7ff;
+}
+
+.preview-panel .phone.t-hijau {
+    background: linear-gradient(175deg, #1f7f5a, #04201a);
+    --pv-btn: #f2fbf6; --pv-btn-text: #14573e; --pv-ico: #14573e; --pv-ico-text: #f2fbf6;
+}
+
+.preview-panel .phone.t-marun .ph-title,
+.preview-panel .phone.t-biru .ph-title,
+.preview-panel .phone.t-hijau .ph-title { color: var(--pv-text); }
+
+.preview-panel .phone.t-marun .ph-sub,
+.preview-panel .phone.t-biru .ph-sub,
+.preview-panel .phone.t-hijau .ph-sub {
+    border: none;
+    color: var(--pv-muted);
+}
+
+.preview-panel .phone.t-marun .ph-info,
+.preview-panel .phone.t-biru .ph-info,
+.preview-panel .phone.t-hijau .ph-info {
+    border: none;
+    background: var(--pv-soft);
+    color: var(--pv-text);
+}
+
+.preview-panel .phone.t-marun .ph-group,
+.preview-panel .phone.t-biru .ph-group,
+.preview-panel .phone.t-hijau .ph-group,
+.preview-panel .phone.t-marun .ph-empty,
+.preview-panel .phone.t-biru .ph-empty,
+.preview-panel .phone.t-hijau .ph-empty { color: var(--pv-muted); }
+
+.preview-panel .phone.t-marun .ph-pill,
+.preview-panel .phone.t-biru .ph-pill,
+.preview-panel .phone.t-hijau .ph-pill {
+    border: none;
+    background: var(--pv-btn);
+}
+
+.preview-panel .phone.t-marun .ph-ico,
+.preview-panel .phone.t-biru .ph-ico,
+.preview-panel .phone.t-hijau .ph-ico {
+    background: var(--pv-ico);
+    color: var(--pv-ico-text);
+}
+
+.preview-panel .phone.t-marun .ph-txt,
+.preview-panel .phone.t-biru .ph-txt,
+.preview-panel .phone.t-hijau .ph-txt,
+.preview-panel .phone.t-marun .ph-arr,
+.preview-panel .phone.t-biru .ph-arr,
+.preview-panel .phone.t-hijau .ph-arr { color: var(--pv-btn-text); }
+
+/* pratinjau dengan foto latar */
+.preview-panel .phone.t-marun.ada-foto {
+    background: linear-gradient(180deg, rgba(90,20,36,.55), rgba(30,5,12,.86)), var(--foto) center / cover no-repeat;
+}
+
+.preview-panel .phone.t-biru.ada-foto {
+    background: linear-gradient(180deg, rgba(23,58,120,.55), rgba(6,18,44,.86)), var(--foto) center / cover no-repeat;
+}
+
+.preview-panel .phone.t-hijau.ada-foto {
+    background: linear-gradient(180deg, rgba(20,87,62,.55), rgba(4,28,20,.86)), var(--foto) center / cover no-repeat;
+}
+
+@media (max-width: 860px) {
+    .theme-picker {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .theme-picker {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* pratinjau: info & judul grup rata tengah */
+.preview-panel .phone .ph-info,
+.preview-panel .phone .ph-group {
+    text-align: center;
+}
+
+
+/* =================================
+   PANEL ADMIN
+================================= */
+
+.avatar-teks {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.avatar-besar {
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+    font-size: 26px;
+}
+
+.tag-admin {
+    margin-left: 6px;
+    background: var(--maroon);
+    color: var(--gold-light);
+    vertical-align: middle;
+}
+
+.tag-aktif {
+    background: #e3f5ea;
+    color: #1f7a45;
+}
+
+.tag-mati {
+    background: #fde8e8;
+    color: #b43b3b;
+}
+
+.redup {
+    color: var(--muted);
     font-size: 10px;
 }
 
-.ph-empty {
-    color: #d9c3c0;
-    font-size: 8px;
-    padding: 10px 0;
+.sel-email {
+    word-break: break-all;
+    color: var(--muted);
+}
+
+.pemilik {
+    display: inline-block;
+    margin-left: 4px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.tautan-pemilik {
+    display: block;
+    color: var(--maroon);
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.tautan-pemilik small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 400;
+}
+
+.tautan-pemilik:hover {
+    text-decoration: underline;
+}
+
+.lihat-semua {
+    display: block;
+    margin-top: 12px;
+    color: var(--maroon);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.lihat-semua:hover {
+    text-decoration: underline;
+}
+
+/* kartu profil pengguna */
+.profil-admin {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+
+    margin-bottom: 18px;
+}
+
+.profil-info {
+    flex: 1;
+    min-width: 240px;
+}
+
+.profil-info h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.profil-info dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 24px;
+}
+
+.profil-info dt {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.profil-info dd {
+    color: var(--maroon);
+    font-size: 13px;
+    font-weight: 500;
+    word-break: break-all;
+}
+
+.profil-info dd a {
+    color: var(--maroon);
+    text-decoration: underline;
+}
+
+.profil-aksi {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-bahaya {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    background: #fde8e8;
+    color: #b43b3b;
+
+    border: 1px solid #f3bcbc;
+    border-radius: 12px;
+
+    padding: 11px 18px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.btn-bahaya:hover {
+    background: #b43b3b;
+    color: #fff;
+}
+
+.btn-bahaya .ic {
+    width: 16px;
+    height: 16px;
+}
+
+@media (max-width: 700px) {
+    .profil-info dl {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* pratinjau: logo polos tanpa cincin emas, seperti halaman publik */
+.preview-panel .phone .ph-logo {
+    border: none;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+
+/* pratinjau: banner info mengikuti bentuk tombol */
+.preview-panel .phone.b-oval .ph-info {
+    border-radius: 15px;
+    padding: 7px 12px;
+}
+
+.preview-panel .phone.b-membulat .ph-info {
+    border-radius: 8px;
+}
+
+.preview-panel .phone.b-kotak .ph-info {
+    border-radius: 0;
+}
+
+
+/* =================================
+   TEMA NETRAL
+================================= */
+
+/* 6 pilihan tema */
+.theme-picker {
+    grid-template-columns: repeat(6, 1fr);
+    max-width: 900px;
+}
+
+@media (max-width: 860px) {
+    .theme-picker {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .theme-picker {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* pratinjau */
+.preview-panel .phone.t-netral::before {
+    display: none;
+}
+
+.preview-panel .phone.t-netral {
+    border-color: #1b1b1f;
+    background: linear-gradient(175deg, #55555c, #17171a);
+    --pv-text: #fff;
+    --pv-muted: rgba(255, 255, 255, 0.82);
+    --pv-soft: rgba(255, 255, 255, 0.16);
+    --pv-btn: rgba(255, 255, 255, 0.94);
+    --pv-btn-text: #1d1d1f;
+    --pv-ico: #1d1d1f;
+    --pv-ico-text: #fff;
+}
+
+.preview-panel .phone.t-netral.ada-foto {
+    background:
+        linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.55)),
+        var(--foto) center / cover no-repeat;
+}
+
+.preview-panel .phone.t-netral .ph-title { color: var(--pv-text); }
+
+.preview-panel .phone.t-netral .ph-sub {
+    border: none;
+    color: var(--pv-muted);
+}
+
+.preview-panel .phone.t-netral .ph-info {
+    border: none;
+    background: var(--pv-soft);
+    color: var(--pv-text);
+}
+
+.preview-panel .phone.t-netral .ph-group,
+.preview-panel .phone.t-netral .ph-empty { color: var(--pv-muted); }
+
+.preview-panel .phone.t-netral .ph-pill {
+    border: none;
+    background: var(--pv-btn);
+}
+
+.preview-panel .phone.t-netral .ph-ico {
+    background: var(--pv-ico);
+    color: var(--pv-ico-text);
+}
+
+.preview-panel .phone.t-netral .ph-txt,
+.preview-panel .phone.t-netral .ph-arr { color: var(--pv-btn-text); }
+
+
+/* =================================
+   PROFIL SAYA
+================================= */
+
+/* kotak pengguna di pojok kanan atas bisa diklik */
+a.admin-chip {
+    color: inherit;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+a.admin-chip:hover {
+    border-color: var(--gold);
+    box-shadow: 0 4px 12px rgba(75, 16, 29, 0.10);
+}
+
+.form-group-admin input:disabled {
+    background: #f6f0e6;
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
+.form-hint a {
+    color: var(--maroon);
+    text-decoration: underline;
+    word-break: break-all;
+}
+
+.form-hint-atas {
+    margin: 0 0 14px;
 }

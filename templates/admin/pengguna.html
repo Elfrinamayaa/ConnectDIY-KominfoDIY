@@ -1,0 +1,118 @@
+{% extends 'admin/base.html' %}
+{% from '_ikon.html' import ikon %}
+
+{% block title %}Pengguna{% endblock %}
+{% block crumb %}Pengguna{% endblock %}
+{% block heading %}Pengguna{% endblock %}
+
+{% block topsearch %}
+    <input type="text" id="cari-atas" class="search-top"
+           placeholder="Cari pengguna...">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <div>
+            <h3>Semua Pengguna</h3>
+            <p>{{ pengguna | length }} akun terdaftar</p>
+        </div>
+
+        <div class="panel-tools">
+            <input type="text" id="cari" class="search-input"
+                   placeholder="Cari nama, username, email...">
+        </div>
+
+    </div>
+
+    <div class="table-wrapper">
+        <table id="tabel-data">
+
+            <thead>
+                <tr>
+                    <th>PENGGUNA</th>
+                    <th>EMAIL</th>
+                    <th>TAUTAN</th>
+                    <th>KLIK</th>
+                    <th>BERGABUNG</th>
+                    <th>AKSI</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for u in pengguna %}
+                <tr>
+
+                    <td class="cell-title" data-label="PENGGUNA">
+                        <div class="link-name">
+                            <div class="link-ico avatar-teks">{{ u['username'][0]|upper }}</div>
+                            <div>
+                                <strong>
+                                    {{ u['display_name'] }}
+                                    {% if u.get('role') == 'admin' %}
+                                        <span class="tag tag-admin">Admin</span>
+                                    {% endif %}
+                                </strong>
+                                <small>@{{ u['username'] }}</small>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td data-label="EMAIL" class="sel-email">{{ u['email'] }}</td>
+
+                    <td data-label="TAUTAN">
+                        {{ u['jumlah_tautan'] }}
+                        <small class="redup">({{ u['jumlah_aktif'] }} aktif)</small>
+                    </td>
+
+                    <td data-label="KLIK">
+                        <strong class="click-num">{{ u['total_klik'] }}</strong>
+                    </td>
+
+                    <td data-label="BERGABUNG">{{ u['created_at'] | tanggal }}</td>
+
+                    <td data-label="AKSI">
+                        <div class="action-buttons">
+
+                            <a href="{{ url_for('admin_pengguna_detail', username=u['username']) }}"
+                               class="btn-view" title="Lihat detail & tautan">{{ ikon('lihat') }}</a>
+
+                            {% if u.get('role') != 'admin' %}
+                            <a href="{{ url_for('public_page', username=u['username']) }}"
+                               target="_blank" class="btn-edit"
+                               title="Buka halaman publik">{{ ikon('buka') }}</a>
+
+                            <form method="POST"
+                                  action="{{ url_for('admin_hapus_pengguna', username=u['username']) }}"
+                                  data-konfirmasi="Hapus akun @{{ u['username'] }} beserta SEMUA tautan dan fotonya? Tindakan ini tidak bisa dibatalkan.">
+                                <button type="submit" class="btn-delete"
+                                        title="Hapus akun">{{ ikon('hapus') }}</button>
+                            </form>
+                            {% endif %}
+
+                        </div>
+                    </td>
+
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="empty-state">Belum ada pengguna.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+{% include 'admin/_cari.html' %}
+{% endblock %}

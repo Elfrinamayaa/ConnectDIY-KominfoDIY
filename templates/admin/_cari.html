@@ -1,0 +1,21 @@
+<script>
+    // Kolom cari menyaring baris tabel
+    function saring(kata) {
+        kata = kata.toLowerCase();
+
+        document.querySelectorAll('#tabel-data tbody tr').forEach(function (tr) {
+            tr.style.display =
+                tr.textContent.toLowerCase().indexOf(kata) !== -1 ? '' : 'none';
+        });
+    }
+
+    ['cari', 'cari-atas'].forEach(function (id) {
+        var el = document.getElementById(id);
+
+        if (el) {
+            el.addEventListener('input', function () {
+                saring(this.value);
+            });
+        }
+    });
+</script>

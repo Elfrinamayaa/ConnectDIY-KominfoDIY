@@ -1,0 +1,92 @@
+{% from '_ikon.html' import ikon %}
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ user['display_name'] }} | ConnectDIY</title>
+
+    <meta property="og:title" content="{{ user['display_name'] }}">
+    <meta property="og:description"
+          content="{{ user['subtitle'] or 'Semua tautan penting dalam satu halaman' }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/publik.css') }}">
+</head>
+
+<body class="tema-{{ tema }} bentuk-{{ bentuk }} {{ 'ada-foto' if foto else '' }}"
+      {% if foto %}style="--foto: url('{{ foto }}')"{% endif %}>
+
+<main class="kartu">
+
+    <!-- LOGO (menonjol di tepi atas kartu) -->
+    <div class="logo {{ '' if logo else 'logo-bawaan' }}">
+        <img src="{{ logo or url_for('static', filename='images/logo.png') }}"
+             alt="Logo {{ user['display_name'] }}">
+    </div>
+
+    <!-- HERO -->
+    <header class="hero">
+
+        <h1 class="judul">{{ user['display_name'] }}</h1>
+
+        {% if user['subtitle'] %}
+            <div class="subjudul">{{ user['subtitle'] }}</div>
+        {% endif %}
+
+    </header>
+
+
+    <!-- BANNER INFO -->
+    {% if user['info_active'] and user['info_banner'] %}
+        <div class="info">
+            <b>Info:</b> {{ user['info_banner'] }}
+        </div>
+    {% endif %}
+
+
+    <!-- TAUTAN UTAMA -->
+    {% if utama %}
+        <div class="grup">Tautan Utama</div>
+
+        {% for l in utama %}
+            <a class="pill" href="{{ url_for('go_link', link_id=l['id']) }}"
+               target="_blank" rel="noopener">
+                <span class="pill-ico">{{ ikon(l['icon']) }}</span>
+                <span class="pill-txt">{{ l['title'] }}</span>
+                <span class="pill-arr">→</span>
+            </a>
+        {% endfor %}
+    {% endif %}
+
+
+    <!-- MEDIA SOSIAL -->
+    {% if sosial %}
+        <div class="grup">Media Sosial</div>
+
+        {% for l in sosial %}
+            <a class="pill" href="{{ url_for('go_link', link_id=l['id']) }}"
+               target="_blank" rel="noopener">
+                <span class="pill-ico">{{ ikon(l['icon']) }}</span>
+                <span class="pill-txt">{{ l['title'] }}</span>
+                <span class="pill-arr">→</span>
+            </a>
+        {% endfor %}
+    {% endif %}
+
+
+    {% if not utama and not sosial %}
+        <p class="kosong">Belum ada tautan yang ditampilkan.</p>
+    {% endif %}
+
+
+    <footer class="kaki">
+        Dibuat dengan <a href="{{ url_for('beranda') }}">ConnectDIY</a>
+    </footer>
+
+</main>
+
+</body>
+</html>

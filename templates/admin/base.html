@@ -1,4 +1,5 @@
 {% from '_ikon.html' import ikon %}
+{% from 'admin/_ikon_admin.html' import ikon_admin %}
 <!DOCTYPE html>
 <html lang="id">
 
@@ -6,7 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>{% block title %}Dashboard{% endblock %} | ConnectDIY</title>
+    <title>{% block title %}Admin{% endblock %} | ConnectDIY Admin</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/admin.css') }}">
@@ -34,7 +35,7 @@
     </div>
 
     <div class="admin-avatar">
-        {{ session['admin_username'][0]|upper }}
+        {{ me['username'][0]|upper }}
     </div>
 
 </div>
@@ -61,55 +62,41 @@
 
         </div>
 
-        <div class="menu-label">MENU UTAMA</div>
+        <div class="menu-label">PANTAU</div>
 
         <nav class="menu">
 
             <a href="{{ url_for('admin_dashboard') }}"
                class="{{ 'active' if request.endpoint == 'admin_dashboard' else '' }}">
-                <span>{{ ikon('dashboard') }}</span> Dashboard
+                <span>{{ ikon('dashboard') }}</span> Ringkasan
             </a>
 
-            <a href="{{ url_for('admin_dashboard') }}#tautan">
-                <span>{{ ikon('tautan') }}</span> Kelola Tautan
-                <em class="badge">{{ jumlah_tautan }}</em>
+            <a href="{{ url_for('admin_pengguna') }}"
+               class="{{ 'active' if request.endpoint in ('admin_pengguna', 'admin_pengguna_detail') else '' }}">
+                <span>{{ ikon_admin('pengguna') }}</span> Pengguna
             </a>
 
-            <a href="{{ url_for('add_link') }}"
-               class="{{ 'active' if request.endpoint == 'add_link' else '' }}">
-                <span>{{ ikon('tambah') }}</span> Tambah Tautan
-            </a>
-
-            <a href="{{ url_for('admin_statistik') }}"
-               class="{{ 'active' if request.endpoint == 'admin_statistik' else '' }}">
-                <span>{{ ikon('statistik') }}</span> Statistik Klik
+            <a href="{{ url_for('admin_tautan') }}"
+               class="{{ 'active' if request.endpoint == 'admin_tautan' else '' }}">
+                <span>{{ ikon('tautan') }}</span> Semua Tautan
             </a>
 
         </nav>
 
-        <div class="menu-label">PENGATURAN</div>
+        <div class="menu-label">AKUN</div>
 
         <nav class="menu">
 
-            <a href="{{ url_for('admin_tampilan') }}"
-               class="{{ 'active' if request.endpoint == 'admin_tampilan' else '' }}">
-                <span>{{ ikon('palet') }}</span> Tampilan Halaman
-            </a>
-
-            <a href="{{ url_for('admin_banner') }}"
-               class="{{ 'active' if request.endpoint == 'admin_banner' else '' }}">
-                <span>{{ ikon('banner') }}</span> Banner Info
-            </a>
-
-            <a href="{{ url_for('index') }}" target="_blank">
-                <span>{{ ikon('buka') }}</span> Lihat Halaman Publik
+            <a href="{{ url_for('profil') }}"
+               class="{{ 'active' if request.endpoint == 'profil' else '' }}">
+                <span>{{ ikon_admin('pengguna') }}</span> Profil Saya
             </a>
 
         </nav>
 
         <div class="sidebar-bottom">
 
-            <a href="{{ url_for('admin_logout') }}" class="logout">
+            <a href="{{ url_for('logout') }}" class="logout">
                 <span>{{ ikon('keluar') }}</span> Logout
             </a>
 
@@ -128,10 +115,10 @@
             <div class="page-heading">
 
                 <span class="breadcrumb">
-                    ConnectDIY / {% block crumb %}Dashboard{% endblock %}
+                    ConnectDIY / Admin / {% block crumb %}Ringkasan{% endblock %}
                 </span>
 
-                <h1>{% block heading %}Dashboard Overview{% endblock %}</h1>
+                <h1>{% block heading %}Ringkasan{% endblock %}</h1>
 
                 {% block subheading %}{% endblock %}
 
@@ -141,18 +128,19 @@
 
                 {% block topsearch %}{% endblock %}
 
-                <div class="admin-chip">
+                <a href="{{ url_for('profil') }}" class="admin-chip"
+                   title="Edit profil">
 
                     <div class="admin-avatar">
-                        {{ session['admin_username'][0]|upper }}
+                        {{ me['username'][0]|upper }}
                     </div>
 
                     <div class="admin-detail">
-                        <strong>{{ session['admin_username'] }}</strong>
+                        <strong>{{ me['display_name'] }}</strong>
                         <span>Administrator</span>
                     </div>
 
-                </div>
+                </a>
 
             </div>
 
@@ -170,7 +158,7 @@
 
 
         <footer class="footer">
-            © 2026 ConnectDIY — Dinas Komunikasi dan Informatika DIY
+            © 2026 ConnectDIY
         </footer>
 
     </main>
@@ -197,6 +185,15 @@
     document.querySelectorAll('.sidebar a').forEach(function (a) {
         a.addEventListener('click', function () {
             document.body.classList.remove('menu-open');
+        });
+    });
+
+    // Konfirmasi sebelum menghapus (teks diambil dari atribut data-konfirmasi)
+    document.querySelectorAll('form[data-konfirmasi]').forEach(function (f) {
+        f.addEventListener('submit', function (e) {
+            if (!confirm(f.dataset.konfirmasi)) {
+                e.preventDefault();
+            }
         });
     });
 

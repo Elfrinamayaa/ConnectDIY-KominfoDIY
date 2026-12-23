@@ -1,44 +1,29 @@
 {% extends 'admin/base.html' %}
 {% from '_ikon.html' import ikon %}
+{% from 'admin/_ikon_admin.html' import ikon_admin %}
 
-{% block title %}Dashboard{% endblock %}
-{% block crumb %}Dashboard{% endblock %}
-{% block heading %}Dashboard Overview{% endblock %}
-
-{% block topsearch %}
-    <input type="text" id="cari-atas" class="search-top"
-           placeholder="Cari tautan...">
-{% endblock %}
+{% block title %}Ringkasan{% endblock %}
+{% block crumb %}Ringkasan{% endblock %}
+{% block heading %}Ringkasan{% endblock %}
 
 
 {% block content %}
 
-{% set total = links | length %}
-{% set aktif_links = links | selectattr('is_active', 'equalto', 1) | list %}
-{% set aktif = aktif_links | length %}
-{% set nonaktif = total - aktif %}
-
-{% set pv_layanan = aktif_links | selectattr('category', 'equalto', 'Layanan') | list %}
-{% set pv_ikuti = aktif_links | selectattr('category', 'equalto', 'Ikuti Kami') | list %}
-
-
-<!-- BANNER SELAMAT DATANG -->
+<!-- BANNER -->
 <section class="welcome-card">
 
     <div class="welcome-content">
-        <h2>Selamat datang, {{ session['admin_username'] }} 👋</h2>
+        <h2>Selamat datang, {{ me['display_name'] }} 👋</h2>
         <p>
-            Kelola seluruh tautan resmi Dinas Komunikasi dan
-            Informatika DIY dari satu tempat.
+            Pantau semua pengguna ConnectDIY dan tautan yang mereka buat.
+            Tautan atau akun yang melanggar bisa dihapus dari sini.
         </p>
     </div>
 
     <div class="welcome-actions">
-
-        <a href="{{ url_for('index') }}" target="_blank" class="btn-ghost">
-            {{ ikon('buka') }} Lihat Halaman Publik
+        <a href="{{ url_for('admin_pengguna') }}" class="btn-ghost">
+            {{ ikon_admin('pengguna') }} Lihat Semua Pengguna
         </a>
-
     </div>
 
 </section>
@@ -48,29 +33,29 @@
 <section class="stats-grid">
 
     <div class="stat-card">
-        <div class="stat-icon ic-gold">{{ ikon('tautan') }}</div>
+        <div class="stat-icon ic-gold">{{ ikon_admin('pengguna') }}</div>
+        <div class="stat-info">
+            <p>Total Pengguna</p>
+            <h2>{{ total_pengguna }}</h2>
+            <span>Akun terdaftar</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon ic-green">{{ ikon_admin('pengguna-baru') }}</div>
+        <div class="stat-info">
+            <p>Pengguna Baru</p>
+            <h2>{{ baru7 }}</h2>
+            <span>Dalam 7 hari terakhir</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon ic-red">{{ ikon('tautan') }}</div>
         <div class="stat-info">
             <p>Total Tautan</p>
-            <h2>{{ total }}</h2>
-            <span>Seluruh tautan terdaftar</span>
-        </div>
-    </div>
-
-    <div class="stat-card">
-        <div class="stat-icon ic-green">{{ ikon('centang') }}</div>
-        <div class="stat-info">
-            <p>Tautan Aktif</p>
-            <h2>{{ aktif }}</h2>
-            <span>Tampil di halaman publik</span>
-        </div>
-    </div>
-
-    <div class="stat-card">
-        <div class="stat-icon ic-red">{{ ikon('jam') }}</div>
-        <div class="stat-info">
-            <p>Tautan Nonaktif</p>
-            <h2>{{ nonaktif }}</h2>
-            <span>Disembunyikan dari publik</span>
+            <h2>{{ total_tautan }}</h2>
+            <span>{{ tautan_aktif }} aktif, {{ total_tautan - tautan_aktif }} nonaktif</span>
         </div>
     </div>
 
@@ -79,15 +64,7 @@
         <div class="stat-info">
             <p>Total Klik</p>
             <h2>{{ total_klik }}</h2>
-
-            {% if growth is not none %}
-                <span class="{{ 'up' if growth >= 0 else 'down' }}">
-                    {{ '▲' if growth >= 0 else '▼' }}
-                    {{ growth | abs }}% dari minggu lalu
-                </span>
-            {% else %}
-                <span>{{ klik_7 }} klik dalam 7 hari terakhir</span>
-            {% endif %}
+            <span>Dari semua halaman</span>
         </div>
     </div>
 
@@ -96,220 +73,99 @@
 
 <section class="content-grid">
 
-
-    <!-- ============ MANAJEMEN TAUTAN ============ -->
-    <div class="panel links-panel" id="tautan">
+    <!-- PENGGUNA TERBARU -->
+    <div class="panel links-panel">
 
         <div class="panel-header">
-
             <div>
-                <h3>Manajemen Tautan</h3>
-                <p>Kelola tautan resmi Diskominfo DIY</p>
+                <h3>Pengguna Terbaru</h3>
+                <p>Lima akun yang terakhir mendaftar</p>
             </div>
 
-            <div class="panel-tools">
-
-                <input type="text" id="cari" class="search-input"
-                       placeholder="Cari...">
-
-            </div>
-
+            <a href="{{ url_for('admin_pengguna') }}" class="btn-primary">
+                Lihat semua
+            </a>
         </div>
 
-
         <div class="table-wrapper">
-
-            <table id="tabel-tautan">
+            <table>
 
                 <thead>
                     <tr>
+                        <th>PENGGUNA</th>
                         <th>TAUTAN</th>
-                        <th>KATEGORI</th>
-                        <th>URUTAN</th>
                         <th>KLIK</th>
-                        <th>STATUS</th>
+                        <th>BERGABUNG</th>
                         <th>AKSI</th>
                     </tr>
                 </thead>
 
                 <tbody>
-
-                    {% for link in links %}
-
+                    {% for u in pengguna_baru %}
                     <tr>
 
-                        <td class="cell-title" data-label="TAUTAN">
+                        <td class="cell-title" data-label="PENGGUNA">
                             <div class="link-name">
-
-                                <div class="link-ico">
-                                    {{ ikon(link['icon']) }}
-                                </div>
-
+                                <div class="link-ico avatar-teks">{{ u['username'][0]|upper }}</div>
                                 <div>
-                                    <strong>{{ link['title'] }}</strong>
-                                    <small>
-                                        {{ link['url'] | replace('https://', '') | replace('http://', '') | truncate(26, True, '...') }}
-                                    </small>
+                                    <strong>{{ u['display_name'] }}</strong>
+                                    <small>@{{ u['username'] }}</small>
                                 </div>
-
                             </div>
                         </td>
 
-                        <td data-label="KATEGORI">
-                            <span class="tag">{{ link['category'] }}</span>
-                        </td>
-
-                        <td data-label="URUTAN">
-                            <div class="order-cell">
-
-                                <span class="order-badge">{{ link['sort_order'] }}</span>
-
-                                <form method="POST"
-                                      action="{{ url_for('move_link', link_id=link['id'], direction='up') }}">
-                                    <button type="submit" class="arrow" title="Naikkan">↑</button>
-                                </form>
-
-                                <form method="POST"
-                                      action="{{ url_for('move_link', link_id=link['id'], direction='down') }}">
-                                    <button type="submit" class="arrow" title="Turunkan">↓</button>
-                                </form>
-
-                            </div>
-                        </td>
+                        <td data-label="TAUTAN">{{ u['jumlah_tautan'] }}</td>
 
                         <td data-label="KLIK">
-                            <strong class="click-num">{{ link['click_count'] }}</strong>
+                            <strong class="click-num">{{ u['total_klik'] }}</strong>
                         </td>
 
-                        <td data-label="STATUS">
-                            <form method="POST"
-                                  action="{{ url_for('toggle_link', link_id=link['id']) }}">
-
-                                <button type="submit"
-                                        class="switch {{ 'on' if link['is_active'] else '' }}"
-                                        title="{{ 'Nonaktifkan' if link['is_active'] else 'Aktifkan' }}">
-                                </button>
-
-                            </form>
-                        </td>
+                        <td data-label="BERGABUNG">{{ u['created_at'] | tanggal }}</td>
 
                         <td data-label="AKSI">
                             <div class="action-buttons">
-
-                                <a href="{{ url_for('edit_link', link_id=link['id']) }}"
-                                   class="btn-edit" title="Edit">{{ ikon('edit') }}</a>
-
-                                <a href="{{ link['url'] }}" target="_blank" rel="noopener"
-                                   class="btn-view" title="Buka tautan">{{ ikon('lihat') }}</a>
-
-                                <form method="POST"
-                                      action="{{ url_for('delete_link', link_id=link['id']) }}"
-                                      onsubmit="return confirm('Yakin ingin menghapus tautan ini?')">
-                                    <button type="submit" class="btn-delete" title="Hapus">{{ ikon('hapus') }}</button>
-                                </form>
-
+                                <a href="{{ url_for('admin_pengguna_detail', username=u['username']) }}"
+                                   class="btn-view" title="Lihat detail">{{ ikon('lihat') }}</a>
                             </div>
                         </td>
 
                     </tr>
-
                     {% else %}
-
                     <tr>
-                        <td colspan="6" class="empty-state">
-                            Belum ada tautan yang ditambahkan.
-                        </td>
+                        <td colspan="5" class="empty-state">Belum ada pengguna yang mendaftar.</td>
                     </tr>
-
                     {% endfor %}
-
                 </tbody>
 
             </table>
-
         </div>
 
     </div>
 
 
-    <!-- ============ PANEL KANAN ============ -->
+    <!-- TAUTAN TERBARU -->
     <aside class="right-panel">
 
-        <!-- PRATINJAU -->
-        <div class="panel preview-panel">
-
-            <h3>Pratinjau Halaman Publik</h3>
-
-            <div class="phone">
-
-                <div class="ph-logo">
-                    <img src="{{ url_for('static', filename='images/logo.png') }}"
-                         alt="Logo DIY">
-                </div>
-
-                <span class="ph-title">{{ s['site_title'] }}</span>
-
-                <div class="ph-sub">{{ s['site_subtitle'] }}</div>
-
-                {% if s['info_active'] == '1' and s['info_banner'] %}
-                    <div class="ph-info">{{ s['info_banner'] }}</div>
-                {% endif %}
-
-                {% if pv_layanan %}
-                    <div class="ph-group">LAYANAN</div>
-
-                    {% for l in pv_layanan[:3] %}
-                        <div class="ph-pill">
-                            <span class="ph-ico">{{ ikon(l['icon']) }}</span>
-                            <span class="ph-txt">{{ l['title'] }}</span>
-                            <span class="ph-arr">→</span>
-                        </div>
-                    {% endfor %}
-                {% endif %}
-
-                {% if pv_ikuti %}
-                    <div class="ph-group">IKUTI KAMI</div>
-
-                    {% for l in pv_ikuti[:3] %}
-                        <div class="ph-pill">
-                            <span class="ph-ico">{{ ikon(l['icon']) }}</span>
-                            <span class="ph-txt">{{ l['title'] }}</span>
-                            <span class="ph-arr">→</span>
-                        </div>
-                    {% endfor %}
-                {% endif %}
-
-                {% if not pv_layanan and not pv_ikuti %}
-                    <div class="ph-empty">Belum ada tautan aktif</div>
-                {% endif %}
-
-            </div>
-
-            <div class="url-box">
-                <span id="url-publik">{{ url_for('index', _external=True) }}</span>
-            </div>
-
-            <button type="button" class="btn-copy" onclick="salinUrl(this)">
-                Salin tautan
-            </button>
-
-        </div>
-
-
-        <!-- KLIK TERBARU -->
         <div class="panel recent-panel">
 
-            <h3>Klik Terbaru</h3>
+            <h3>Tautan Terbaru</h3>
 
-            {% for r in recent %}
+            {% for l in tautan_baru %}
                 <div class="recent-row">
                     <span class="sum-dot"></span>
-                    <span class="recent-title">{{ r['title'] }}</span>
-                    <small>{{ r['waktu'] }}</small>
+                    <span class="recent-title">
+                        {{ l['title'] }}
+                        <small class="pemilik">@{{ l['username'] }}</small>
+                    </span>
+                    <small>{{ l['waktu'] }}</small>
                 </div>
             {% else %}
-                <p class="recent-empty">Belum ada klik.</p>
+                <p class="recent-empty">Belum ada tautan.</p>
             {% endfor %}
+
+            <a href="{{ url_for('admin_tautan') }}" class="lihat-semua">
+                Lihat semua tautan →
+            </a>
 
         </div>
 
@@ -317,42 +173,4 @@
 
 </section>
 
-{% endblock %}
-
-
-{% block scripts %}
-<script>
-    // Pencarian: kedua kolom cari menyaring tabel yang sama
-    function saring(kata) {
-        kata = kata.toLowerCase();
-
-        document.querySelectorAll('#tabel-tautan tbody tr').forEach(function (tr) {
-            tr.style.display =
-                tr.textContent.toLowerCase().indexOf(kata) !== -1 ? '' : 'none';
-        });
-    }
-
-    ['cari', 'cari-atas'].forEach(function (id) {
-        var el = document.getElementById(id);
-
-        if (el) {
-            el.addEventListener('input', function () {
-                saring(this.value);
-            });
-        }
-    });
-
-    // Salin tautan halaman publik
-    function salinUrl(tombol) {
-        var teks = document.getElementById('url-publik').textContent.trim();
-
-        navigator.clipboard.writeText(teks).then(function () {
-            tombol.textContent = '✓ Tersalin';
-
-            setTimeout(function () {
-                tombol.textContent = 'Salin tautan';
-            }, 2000);
-        });
-    }
-</script>
 {% endblock %}
