@@ -9,6 +9,20 @@
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/auth.css') }}">
+    <style>
+        .peringatan-404 {
+            margin-top: 18px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: #fff4d6;
+            border: 1px solid #e3c35a;
+            color: #6b4e00;
+            font-size: 13.5px;
+            line-height: 1.55;
+            text-align: center;
+        }
+        .peringatan-404 strong { display: block; margin-bottom: 2px; }
+    </style>
 </head>
 
 <body>
@@ -25,27 +39,13 @@
     {% if publik %}
 
         <p class="auth-sub">
-            Alamat yang kamu buka tidak ada. Periksa kembali penulisan
-            alamatnya, lalu coba lagi.
+            Alamat yang kamu buka tidak ada.
         </p>
 
-        <button type="button" class="btn-main" id="tutup">Tutup</button>
-
-        <p class="auth-sub" id="catatan-tutup" style="display:none; margin-top:14px;">
-            Tab ini tidak bisa ditutup otomatis. Silakan tutup sendiri, lalu
-            buka lagi dengan alamat yang benar.
-        </p>
-
-        <script>
-            document.getElementById('tutup').addEventListener('click', function () {
-                window.close();
-
-                // kalau browser menolak menutup, beri petunjuk
-                setTimeout(function () {
-                    document.getElementById('catatan-tutup').style.display = 'block';
-                }, 300);
-            });
-        </script>
+        <div class="peringatan-404">
+            <strong>Periksa kembali penulisan alamatnya.</strong>
+            Pastikan username yang kamu ketik sudah benar, lalu coba lagi.
+        </div>
 
     {% else %}
 
