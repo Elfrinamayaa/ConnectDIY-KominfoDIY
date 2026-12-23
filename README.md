@@ -194,7 +194,6 @@ Buka `http://127.0.0.1:5000`.
 
 ## Pengembang
 
-**Elfrina Maya Prayela** (NIM 24051130009)
-Dosen pembimbing: Akhsin Nurlayli
+**Elfrina Maya Prayela**
 
 Dikembangkan untuk Diskominfo DIY.
